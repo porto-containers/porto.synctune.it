@@ -42,6 +42,9 @@ Porto runs its own containerd backends rather than proxying another Docker engin
 
 Releases target **macOS, Linux, and Windows** on **x86-64 (`amd64`) and ARM64 (`arm64`)**. Choose the desktop package for a graphical session, or the CLI/web archive for a headless machine.
 
+> [!WARNING]
+> **Intel macOS (`darwin/amd64`) is deprecated, unsupported, and will be removed soon.** Apple dropped Intel support in macOS 27, Homebrew no longer supports Intel macOS (so `brew install qemu` builds from source), and GitHub Actions retires its macOS Intel runners in 2027. Intel macOS builds are still published for now, but CI only cross-compiles them (no native Intel macOS jobs) and they receive no fixes. Use an Apple Silicon Mac.
+
 | Platform | Desktop package | Runtime requirements and boundaries |
 | --- | --- | --- |
 | macOS | DMG | Lima is bundled. Install QEMU with `brew install qemu` for snapshot-capable VMs, then restart Porto. |
@@ -146,6 +149,17 @@ This authorizes only platform setup, not the daemon or workloads. Linux needs
 the documented CA/NSS prerequisites. Settings also provides trust, renewal,
 proxy, registry CA and connectivity controls. See [local networking](docs/networking.md)
 for lifecycle, browser limitations, dotted hostnames and direct-IP capabilities.
+
+To reach a project or homelab portal from your other devices, share it on your
+Tailscale tailnet (add `--funnel` only to publish it on the public internet):
+
+```sh
+porto tailscale expose api
+porto tailscale status
+porto tailscale unexpose api
+```
+
+See [Tailscale sharing](docs/tailscale.md) for requirements and port selection.
 
 For an always-available setup, follow the [daily-use guide](docs/daily-use.md) to install Porto in a stable location and start it at login or boot.
 

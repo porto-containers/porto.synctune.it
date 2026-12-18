@@ -86,6 +86,7 @@
           <li><a href="extensions">Extensions</a></li>
           <li><a href="windows-integration">Windows integration</a></li>
           <li><a href="integrations">Optional integrations</a></li>
+          <li><a href="tailscale">Tailscale sharing</a></li>
           <li><a href="kill-switch">KillSwitch</a></li>
         </ul>
       </li>
@@ -230,6 +231,10 @@ Node.js, Python, Go, then Rust. If a project is missing, rescan its root or
 read the <a href="project-management#discovery">discovery rules</a>.</li>
 <li><code>porto branch &lt;project&gt; &lt;branch&gt;</code> switches the worktree and restarts a running
 project. It refuses dirty worktrees.</li>
+<li><code>porto tailscale expose &lt;project|port&gt;</code> shares a running service on the
+user's tailnet through <code>tailscale serve</code> and prints its <code>https://&lt;host&gt;.ts.net</code>
+URL; <code>porto tailscale status</code> lists exposures and <code>porto tailscale unexpose &lt;project|port&gt;</code> removes them. <code>--funnel</code> publishes it on the public internet:
+ask first. See <a href="tailscale">Tailscale sharing</a>.</li>
 </ul>
 <h2 id="5-containers-through-portos-docker-engine">5. Containers through Porto's Docker engine<a class="anchor" href="#5-containers-through-portos-docker-engine" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Prefer forms that leave the user's global Docker defaults alone:</p>
@@ -318,7 +323,8 @@ both size limits are in Settings.</p>
 <ul>
 <li><strong>Ask before anything destructive or global.</strong> Deleting clusters, VMs or
 volumes, <code>kill</code> on Compose projects, storage prunes, anything taking
-<code>--confirm</code>, <code>docker activate</code>, <code>https install</code> and default-context changes
+<code>--confirm</code>, <code>docker activate</code>, <code>https install</code>, <code>tailscale expose --funnel</code>
+and default-context changes
 affect the user's data or machine-wide settings. Some act immediately with no
 prompt, so explain the effect and let the user decide.</li>
 <li><strong>Don't kill Porto's processes by hand.</strong> The daemon owns and tracks its Lima
@@ -333,7 +339,7 @@ backups and migration, WSL, native Windows containers, networking and HTTPS.</li
 </ul>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/.github/skills/porto/SKILL.md" rel="noopener"><code>.github/skills/porto/SKILL.md</code></a> in Porto v1.11.6 (<code>4b9dbdb</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/.github/skills/porto/SKILL.md" rel="noopener"><code>.github/skills/porto/SKILL.md</code></a> in Porto v1.12.0 (<code>315c1cd</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="diagnostics" rel="prev"><span class="pager-label">Previous</span> Diagnostics</a>
@@ -343,8 +349,8 @@ backups and migration, WSL, native Windows containers, networking and HTTPS.</li
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/4b9dbdb0501c2d515c524108dde04d7c98f30c2c" rel="noopener">Porto v1.11.6 (<code>4b9dbdb</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/315c1cd20624f96dc4203af4abb2d338f2f63aaf" rel="noopener">Porto v1.12.0 (<code>315c1cd</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

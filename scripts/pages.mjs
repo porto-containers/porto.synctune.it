@@ -55,6 +55,7 @@ export const sections = [
       { source: "docs/extensions.md", slug: "extensions", title: "Extensions", summary: "Verified installation, grants, isolated actions and views, and authoring." },
       { source: "docs/windows-integration.md", slug: "windows-integration", title: "Windows integration", summary: "Selected WSL tooling, shared paths, native credentials and native Windows containers." },
       { source: "docs/integrations.md", slug: "integrations", title: "Optional integrations", summary: "sql-not-so-lite, Etcqlite, KillSwitch and Sendbox." },
+      { source: "docs/tailscale.md", slug: "tailscale", title: "Tailscale sharing", summary: "Share projects and services on your tailnet with Serve, or publicly with Funnel." },
       { source: "docs/kill-switch.md", slug: "kill-switch", title: "KillSwitch", summary: "Requirements, commands, port ownership and troubleshooting." },
     ],
   },

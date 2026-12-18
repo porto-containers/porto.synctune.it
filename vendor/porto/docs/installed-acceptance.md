@@ -30,6 +30,9 @@ The fixture:
    project from inheriting the surrounding source checkout. It refuses existing
    Porto processes and listeners
    on the fixed daemon/router ports and Windows Porto named pipe.
+   Because those ports sit in the Linux ephemeral range, each TCP probe ignores
+   a loopback self-connection and re-probes a busy port up to three times, one
+   second apart, before refusing it.
 2. Installs under a path containing both spaces and non-ASCII characters. It
    checks native executable headers, pinned metadata and reported Docker
    **29.7.2**, Compose **5.5.1** and Buildx **0.37.1** versions. Docker's reported
@@ -119,10 +122,10 @@ cross-build on an ARM host or an ARM cross-build on an x64 host "native":
 | --- | --- |
 | Linux AMD64 | `linux-toolchain`, `ubuntu-latest` |
 | Linux ARM64 | `linux-toolchain`, `ubuntu-24.04-arm` |
-| macOS AMD64 | `native-installers`, `macos-26-intel` |
+| macOS AMD64 (deprecated) | none; Intel macOS CI rows were removed |
 | macOS ARM64 | `native-installers`, `macos-latest` |
 | Windows AMD64 | `native-installers`, `windows-2025` |
-| Windows ARM64 | `native-installers`, `windows-11-arm` |
+| Windows ARM64 (deprecated runner, non-blocking, to be removed) | `native-installers`, `windows-11-arm` |
 
 Hosted fixtures explicitly select **Lima/QEMU TCG**, using Lima's supported
 per-user `override.yaml` configuration and QEMU executable selection. The

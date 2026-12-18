@@ -370,9 +370,8 @@ rollout. Acceptance explicitly rejects the wrong architecture on rolling-image
 rows; a future alias change must not silently replace x64 Linux or ARM macOS
 coverage.
 
-Linux ARM64 remains `ubuntu-26.04-arm` and Intel macOS remains
-`macos-26-intel`: GitHub provides neither `ubuntu-latest-arm` nor an Intel
-`macos-latest` alias. These pins preserve architecture coverage, not a blanket
+Linux ARM64 remains `ubuntu-26.04-arm` because GitHub provides no
+`ubuntu-latest-arm` alias. Intel macOS has no CI rows (see below). These pins preserve architecture coverage, not a blanket
 host-version requirement. Windows runner labels, guest/container images and
 toolchain pins are unchanged. Linux still builds SSHFS against the host's FUSE3
 libraries, checks the actual FUSE device and requires actual `/dev/kvm` for the
@@ -506,7 +505,7 @@ Deferring this matrix is an explicit coverage tradeoff, not a fix for those upst
 timing problems. Passing the default gate does **not** establish full
 software-emulated Lima migration, native-resource integration, or engine-restart
 acceptance. Those results require a separate successful run on the selected
-revision and platform. Only the flaky `windows-11-arm` cells use
+revision and platform. Only the deprecated `windows-11-arm` cells use
 `continue-on-error` (see [CI details](#ci-details)); their failures are still
 failures, not acceptance.
 
@@ -518,11 +517,11 @@ gh workflow run emulated-runtime.yml --ref <branch-or-tag> \
   -f platform=windows-11-arm -f phase=migration
 ```
 
-Use `platform=all` and `phase=all` for all 15 cells, or select
+Use `platform=all` and `phase=all` for all 12 cells, or select
 `platform=ubuntu-26.04-arm` for the unaccelerated Linux Lima row. Manual failures remain
 failures, and canceled or unrun cells never count as accepted.
-Select `platform=macos-latest` for Apple Silicon or `platform=macos-26-intel`
-for Intel macOS; the input choices and full matrix use the same runner labels.
+Select `platform=macos-latest` for Apple Silicon; the input choices and full
+matrix use the same runner labels.
 
 Both runtime workflows share `.github/actions/runtime-data/action.yml`, retain
 workload-scoped Go and verified-download caches, and use fail-fast within their
@@ -734,14 +733,28 @@ running siblings instead of spending more time on an already-failed matrix.
 Successful runs still execute every platform, architecture, and validation
 step. Go test invocations stop starting tests after a failure, and Playwright
 stops after its first failed test. Existing cleanup, timeouts, and bounded
-download retries remain in place.
+download retries remain in place. Runner APT index refreshes go through
+`scripts/ci-apt-update.sh`, which runs `apt-get update --error-on=any` with up to
+five attempts, so a mirror hiccup fails or retries at refresh time instead of
+surfacing later as `Unable to locate package`.
 
-Hosted `windows-11-arm` runners are inherently flaky, so every Windows ARM64
-row (platform networking, native filesystem, native installers and emulated
-runtime) uses job-level `continue-on-error`. A failed Windows ARM64 row neither
-fails the workflow nor cancels fail-fast siblings. It still runs every step and
-is reported as failed, so it never counts as Windows ARM64 qualification
-evidence. All other rows remain blocking.
+**Windows 11 Arm CI rows are deprecated and will be removed.** Hosted
+`windows-11-arm` runners are inherently flaky, so every Windows ARM64 row
+(platform networking, native filesystem, native installers and emulated
+runtime) uses job-level `continue-on-error` and runs
+`.github/actions/deprecated-runner`, which emits a `Windows 11 Arm deprecated`
+warning annotation. A failed Windows ARM64 row neither fails the workflow nor
+cancels fail-fast siblings. It still runs every step and is reported as failed,
+so it never counts as Windows ARM64 qualification evidence. These rows will be
+deleted rather than repaired. The `windows/arm64` cross build stays blocking.
+
+**Intel macOS has no CI rows.** Homebrew no longer supports macOS Intel x86_64
+(no bottles, so `brew install qemu` builds from source and exceeds the
+installer job's 2-hour limit), Apple dropped Intel in macOS 27, and GitHub
+Actions retires its macOS Intel runners in 2027. The former `macos-26-intel`
+native filesystem, native installer and emulated runtime rows were removed.
+Only the blocking `darwin/amd64` cross build and release target remain until
+that target is dropped. All other rows remain blocking.
 
 Installers are retained for three days as
 `desktop-installers-<darwin|windows>-<amd64|arm64>` CI artifacts. Artifact
@@ -834,11 +847,12 @@ retries only after 60 seconds without received bytes, resumes the verified
 partial download with an HTTP range, and keeps a 15-minute per-object bound.
 The first failed object stops its sibling transfers. The anonymous snapshot
 service answers HTTP 401, 403 or 429 when it sheds load from many parallel CI
-jobs, so those responses retry like 5xx and 416: up to ten attempts with
-jittered exponential backoff capped at 60 seconds, honoring `Retry-After` up
-to two minutes. Other 4xx responses, such as 404, still fail at once. Snapshot paths change
+jobs, so those responses retry like 5xx and 416: up to 16 attempts (roughly
+seven minutes, enough to ride out short mirror 5xx outages) with jittered
+exponential backoff capped at 60 seconds, honoring `Retry-After` up to two
+minutes. Other 4xx responses, such as 404, still fail at once. Snapshot paths change
 daily, and the service answers uncached objects far more slowly, so the
-client/data harness waits up to 30 minutes for a cold preparation; the
+client/data harness waits up to 60 minutes for a cold preparation; the
 development-client job allows 75 minutes for it. Job caches contain only
 immutable snapshot inputs, keyed by snapshot day, host/guest architecture and
 fixture target, not incidental bootstrap-source edits. Restore falls back to
@@ -994,10 +1008,14 @@ It uses a named Dev Containers workspace volume and disables Ryuk while the
 harness owns cleanup; it does not grant an untrusted guest a host control socket.
 
 Client dependencies live under `scripts/docker-clients`, separate from the
-shipped dashboard/desktop. Both package roots use npm overrides for glob 14.0.3
-and minimatch 11.0.3 in their configured installs to fix
-[glob's cancellation bypass](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
-and [minimatch's pattern amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+shipped dashboard/desktop. Both package roots use npm overrides for glob 14.0.6
+and minimatch 11.0.10 in their configured installs to fix
+[glob's cancellation bypass](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4),
+[glob's unbounded `ignore` brace expansion](https://github.com/advisories/GHSA-qxr8-q827-836c)
+[minimatch's pattern amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249),
+[minimatch's quadratic wildcard compile](https://github.com/advisories/GHSA-cf2h-pxjq-68xw),
+[minimatch's escape() mismatch](https://github.com/advisories/GHSA-c859-jr93-m5j4)
+and [minimatch's global pattern cache growth](https://github.com/advisories/GHSA-hqmv-qgp3-jx75)
 without downgrading Testcontainers or the Electron packaging tools.
 The desktop overrides target glob 9+ and minimatch 5+, preserving the
 callback-based glob 7/minimatch 3 peer tree used by Windows Squirrel tooling.
@@ -1167,7 +1185,9 @@ security-patched toolchain for local builds and vulnerability scans.
 ## Management and packaging validation
 
 The desktop lockfile also overrides build-only glob/minimatch dependencies to
-patched glob 14 and minimatch 11 releases. EJS retains its existing renderer API
+patched glob 14 and minimatch 11 releases, and forces tar 8 for
+electron-builder and node-gyp to fix node-tar's symlink containment, PAX header
+and memory exhaustion advisories (patched only in tar 8.0.2+). EJS retains its existing renderer API
 while its build-only Jake dependency uses the maintained FileList 2 chain.
 `desktop-dependency-compat.test.cjs` exercises the actual archive matcher,
 FileList and EJS contracts; do not use audit's suggested obsolete packager or

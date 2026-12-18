@@ -86,6 +86,7 @@
           <li><a href="extensions">Extensions</a></li>
           <li><a href="windows-integration">Windows integration</a></li>
           <li><a href="integrations">Optional integrations</a></li>
+          <li><a href="tailscale">Tailscale sharing</a></li>
           <li><a href="kill-switch">KillSwitch</a></li>
         </ul>
       </li>
@@ -143,7 +144,10 @@ credentials, SSH agents, native-loader variables, trust overrides or source
 dashboard/daemon overrides. A Git discovery ceiling prevents the synthetic
 project from inheriting the surrounding source checkout. It refuses existing
 Porto processes and listeners
-on the fixed daemon/router ports and Windows Porto named pipe.</li>
+on the fixed daemon/router ports and Windows Porto named pipe.
+Because those ports sit in the Linux ephemeral range, each TCP probe ignores
+a loopback self-connection and re-probes a busy port up to three times, one
+second apart, before refusing it.</li>
 <li>Installs under a path containing both spaces and non-ASCII characters. It
 checks native executable headers, pinned metadata and reported Docker
 <strong>29.7.2</strong>, Compose <strong>5.5.1</strong> and Buildx <strong>0.37.1</strong> versions. Docker's reported
@@ -231,10 +235,10 @@ cross-build on an ARM host or an ARM cross-build on an x64 host "native":</p>
 <tbody>
 <tr><td>Linux AMD64</td><td><code>linux-toolchain</code>, <code>ubuntu-latest</code></td></tr>
 <tr><td>Linux ARM64</td><td><code>linux-toolchain</code>, <code>ubuntu-24.04-arm</code></td></tr>
-<tr><td>macOS AMD64</td><td><code>native-installers</code>, <code>macos-26-intel</code></td></tr>
+<tr><td>macOS AMD64 (deprecated)</td><td>none; Intel macOS CI rows were removed</td></tr>
 <tr><td>macOS ARM64</td><td><code>native-installers</code>, <code>macos-latest</code></td></tr>
 <tr><td>Windows AMD64</td><td><code>native-installers</code>, <code>windows-2025</code></td></tr>
-<tr><td>Windows ARM64</td><td><code>native-installers</code>, <code>windows-11-arm</code></td></tr>
+<tr><td>Windows ARM64 (deprecated runner, non-blocking, to be removed)</td><td><code>native-installers</code>, <code>windows-11-arm</code></td></tr>
 </tbody>
 </table></div>
 <p>Hosted fixtures explicitly select <strong>Lima/QEMU TCG</strong>, using Lima's supported
@@ -370,7 +374,7 @@ synthetic files and an ephemeral listener. They are <strong>not</strong> native 
 Compose/Buildx, first-launch, upgrade or uninstall execution evidence.</p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/docs/installed-acceptance.md" rel="noopener"><code>docs/installed-acceptance.md</code></a> in Porto v1.11.6 (<code>4b9dbdb</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/docs/installed-acceptance.md" rel="noopener"><code>docs/installed-acceptance.md</code></a> in Porto v1.12.0 (<code>315c1cd</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="ci-cd" rel="prev"><span class="pager-label">Previous</span> CI and releases</a>
@@ -380,8 +384,8 @@ Compose/Buildx, first-launch, upgrade or uninstall execution evidence.</p>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/4b9dbdb0501c2d515c524108dde04d7c98f30c2c" rel="noopener">Porto v1.11.6 (<code>4b9dbdb</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/315c1cd20624f96dc4203af4abb2d338f2f63aaf" rel="noopener">Porto v1.12.0 (<code>315c1cd</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

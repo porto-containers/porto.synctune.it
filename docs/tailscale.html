@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tailscale sharing | Porto docs</title>
+  <meta name="description" content="Share projects and services on your tailnet with Serve, or publicly with Funnel.">
+  <meta name="theme-color" content="#141516">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://porto.synctune.it/docs/tailscale">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Porto">
+  <meta property="og:title" content="Tailscale sharing | Porto docs">
+  <meta property="og:description" content="Share projects and services on your tailnet with Serve, or publicly with Funnel.">
+  <meta property="og:url" content="https://porto.synctune.it/docs/tailscale">
+  <meta property="og:image" content="https://porto.synctune.it/assets/social.png">
+  <meta property="og:image:alt" content="The Porto dashboard with its resource rail and a managed k3s cluster.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../docs/" aria-current="page">Docs</a>
+      <a href="../#install">Install</a>
+      <a href="../docs/#contribute">Contribute</a>
+      <a href="https://github.com/porto-containers/porto" rel="noopener">GitHub<span class="visually-hidden"> repository</span> <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" aria-label="Documentation">
+  <details class="collapsible" open>
+    <summary>Browse the docs</summary>
+    <ul class="nav-groups">
+      <li class="nav-group"><ul><li><a href="./">All documentation</a></li></ul></li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-start">Get started</p>
+        <ul aria-labelledby="nav-start">
+          <li><a href="overview">Overview and quickstart</a></li>
+          <li><a href="installation">Installation</a></li>
+          <li><a href="daily-use">Daily use</a></li>
+          <li><a href="diagnostics">Diagnostics</a></li>
+          <li><a href="agent-skill">Porto agent skill</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-projects">Projects and runtimes</p>
+        <ul aria-labelledby="nav-projects">
+          <li><a href="project-management">Project management</a></li>
+          <li><a href="branch-management">Branch management</a></li>
+          <li><a href="runtimes">Local runtimes</a></li>
+          <li><a href="docker-engine">Porto Docker Engine</a></li>
+          <li><a href="resource-management">Resource management</a></li>
+          <li><a href="networking">Local networking</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-kubernetes">Kubernetes</p>
+        <ul aria-labelledby="nav-kubernetes">
+          <li><a href="kubernetes-upgrades">Cluster upgrades</a></li>
+          <li><a href="kubernetes-autoscaling">Autoscaling</a></li>
+          <li><a href="kubernetes-gitops">GitOps delivery</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-data">Data and images</p>
+        <ul aria-labelledby="nav-data">
+          <li><a href="data-management">Runtime data management</a></li>
+          <li><a href="data-compatibility">Data compatibility</a></li>
+          <li><a href="image-inspection">Image analysis</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-integrations">Environments and integrations</p>
+        <ul aria-labelledby="nav-integrations">
+          <li><a href="remote-environments">Remote environments</a></li>
+          <li><a href="extensions">Extensions</a></li>
+          <li><a href="windows-integration">Windows integration</a></li>
+          <li><a href="integrations">Optional integrations</a></li>
+          <li><a href="tailscale" aria-current="page">Tailscale sharing</a></li>
+          <li><a href="kill-switch">KillSwitch</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-develop">Develop and release</p>
+        <ul aria-labelledby="nav-develop">
+          <li><a href="ci-cd">CI and releases</a></li>
+          <li><a href="installed-acceptance">Installed-package acceptance</a></li>
+          <li><a href="dashboard">Dashboard source</a></li>
+          <li><a href="desktop-app">Desktop app source</a></li>
+          <li><a href="product">Product overview</a></li>
+          <li><a href="design">Design system</a></li>
+          <li><a href="agents">Agent instructions</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+<main id="content" tabindex="-1">
+  <p class="crumbs"><a href="./">Docs</a> <span aria-hidden="true">/</span> <a href="./#integrations">Environments and integrations</a></p>
+  <article class="prose" aria-label="Tailscale sharing">
+<h1 id="tailscale-sharing">Tailscale sharing</h1>
+<nav class="toc" aria-label="On this page">
+  <details class="collapsible" open>
+    <summary>On this page <span class="count">4 sections</span></summary>
+    <ol>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#behavior">Behavior</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ol>
+  </details>
+</nav>
+<p>Porto can publish a running project, or any local web service or portal, on
+your <a href="https://tailscale.com" rel="noopener">Tailscale</a> tailnet with <code>tailscale serve</code>. Other
+devices signed in to the tailnet (laptops, phones, a homelab dashboard) reach it
+at <code>https://&lt;machine&gt;.&lt;tailnet&gt;.ts.net</code>, with a certificate Tailscale manages.
+Nothing is opened on your LAN, and Porto's own control ports stay on loopback.</p>
+<p>With <code>--funnel</code>, Porto uses <code>tailscale funnel</code> instead, which publishes the
+service on the <strong>public internet</strong>. Use it only for services with their own
+authentication.</p>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Tailscale installed and signed in (<code>tailscale up</code>) on the machine running
+Porto. Porto looks for <code>tailscale</code> on <code>PATH</code>, then the macOS app at
+<code>/Applications/Tailscale.app</code>; set <code>PORTO_TAILSCALE_BIN</code> to use another path.</li>
+<li>MagicDNS and HTTPS certificates enabled for the tailnet in the Tailscale
+admin console.</li>
+<li>For Funnel, the <code>funnel</code> node attribute in the tailnet policy file.</li>
+<li>On Linux, either run Porto as root or let your user manage serve once with
+<code>sudo tailscale set --operator=$USER</code>.</li>
+</ul>
+<h2 id="commands">Commands<a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto tailscale status                       # JSON: readiness, hostname and every exposure
+porto tailscale expose api                   # share project &quot;api&quot; on the tailnet
+porto tailscale expose 8123 --https-port 8443  # share any local port (for example Home Assistant)
+porto tailscale expose api --funnel          # public internet, Funnel ports only
+porto tailscale unexpose api                 # remove every exposure of that project
+porto tailscale unexpose --https-port 8443   # remove what is served on one tailnet port</code></pre></div>
+<p><code>ts</code> is an alias for <code>tailscale</code>. Commands go through the daemon when it runs and
+call the Tailscale CLI directly otherwise.</p>
+<p>In the desktop app, open a project in <strong>localhost-ing</strong>: the <strong>Tailscale
+sharing</strong> panel shows the tailnet URL, shares or stops sharing the project, and
+asks for confirmation before enabling Funnel.</p>
+<h2 id="behavior">Behavior<a class="anchor" href="#behavior" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Porto proxies <code>https://&lt;machine&gt;.ts.net[:&lt;port&gt;]/</code> to
+<code>http://127.0.0.1:&lt;project port&gt;</code>. Projects must have a port, so start them
+first. The URL keeps working across project restarts because the port stays
+the same; pin it with <code>porto port &lt;project&gt; &lt;port&gt;</code> if needed.</li>
+<li>Without <code>--https-port</code>, Porto picks the first free tailnet HTTPS port among
+<code>443</code>, <code>8443</code>, <code>10000</code> and, for tailnet-only sharing, <code>10001</code>-<code>10099</code>. Funnel
+only accepts <code>443</code>, <code>8443</code> and <code>10000</code>.</li>
+<li>Exposing a service that is already shared reuses its port, switching between
+tailnet-only and Funnel in place when that port allows Funnel. Porto refuses
+to overwrite a port that already serves something else.</li>
+<li>Exposures use <code>tailscale serve --bg</code>, so Tailscale persists them across
+restarts of Porto, Tailscale, and the machine. Porto keeps no copy; <code>status</code>
+reads the live configuration and labels exposures that point to a project.
+Exposures you created outside Porto are listed too.</li>
+<li>Porto refuses to expose its unauthenticated control ports (<code>37623</code>, <code>37680</code>,
+<code>37681</code>).</li>
+<li>Apps receive requests with <code>Host: &lt;machine&gt;.ts.net</code> and
+<code>X-Forwarded-*</code> headers from Tailscale, and <code>Tailscale-User-*</code> identity
+headers for tailnet (not Funnel) traffic. Apps that only allow specific
+hostnames must allow the <code>ts.net</code> name.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table" role="region" aria-label="Table: Troubleshooting" tabindex="0"><table>
+<thead><tr><th scope="col">Message</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td><code>tailscale CLI not found</code></td><td>Install Tailscale or set <code>PORTO_TAILSCALE_BIN</code>.</td></tr>
+<tr><td><code>tailscale is needslogin</code> / <code>stopped</code></td><td>Run <code>tailscale up</code>.</td></tr>
+<tr><td><code>serve config denied</code> or access errors on Linux</td><td><code>sudo tailscale set --operator=$USER</code>.</td></tr>
+<tr><td>Funnel not enabled</td><td>Add the <code>funnel</code> node attribute in the tailnet policy, or drop <code>--funnel</code>.</td></tr>
+<tr><td><code>already serves ...</code></td><td>Run <code>porto tailscale status</code>, then unexpose that port or pass another <code>--https-port</code>.</td></tr>
+</tbody>
+</table></div>
+  </article>
+  <aside class="doc-source" aria-label="Source">
+    <p>From <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/docs/tailscale.md" rel="noopener"><code>docs/tailscale.md</code></a> in Porto v1.12.0 (<code>315c1cd</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+  </aside>
+  <nav class="pager" aria-label="Previous and next pages">
+    <a class="pager-prev" href="integrations" rel="prev"><span class="pager-label">Previous</span> Optional integrations</a>
+    <a class="pager-next" href="kill-switch" rel="next"><span class="pager-label">Next</span> KillSwitch</a>
+  </nav>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/315c1cd20624f96dc4203af4abb2d338f2f63aaf" rel="noopener">Porto v1.12.0 (<code>315c1cd</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
