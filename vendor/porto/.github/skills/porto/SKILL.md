@@ -122,6 +122,13 @@ porto stop <project>
 - A project stays `starting` through dependency setup until
   `http://127.0.0.1:<port>/` returns HTTP 200, and becomes `crashed` if setup or
   the app fails. Check `porto logs` before reporting success.
+- If the detected command is wrong or the app doesn't serve `/`, use
+  `porto run-config <project> --command '<command using $PORT>' --ready-path /health`.
+  Add `--ready-body '<json>'` to check with POST, or `--stop-command '<command>'`
+  to replace the default termination signals.
+  For model servers use `--preset ds4|llama.cpp|mlx-lm|vllm --model <model>
+  [--args '<flags>']`.
+  The dashboard's Inference page also downloads ds4 models. No flags shows the configuration; `--reset` restores it.
 - Ports are auto-assigned from `41000`; pin one with `porto port <project> 8080`.
   A running project is also routed at `http://<project>.porto.localhost:37680`.
 - `stop` is graceful. `kill` is forceful, and for Compose projects it runs
@@ -131,6 +138,11 @@ porto stop <project>
   read the [discovery rules](https://github.com/porto-containers/porto/blob/main/docs/project-management.md#discovery).
 - `porto branch <project> <branch>` switches the worktree and restarts a running
   project. It refuses dirty worktrees.
+- `porto tailscale expose <project|port>` shares a running service on the
+  user's tailnet through `tailscale serve` and prints its `https://<host>.ts.net`
+  URL; `porto tailscale status` lists exposures and `porto tailscale unexpose
+  <project|port>` removes them. `--funnel` publishes it on the public internet:
+  ask first. See [Tailscale sharing](https://github.com/porto-containers/porto/blob/main/docs/tailscale.md).
 
 ## 5. Containers through Porto's Docker engine
 
@@ -241,7 +253,8 @@ both size limits are in Settings.
 
 - **Ask before anything destructive or global.** Deleting clusters, VMs or
   volumes, `kill` on Compose projects, storage prunes, anything taking
-  `--confirm`, `docker activate`, `https install` and default-context changes
+  `--confirm`, `docker activate`, `https install`, `tailscale expose --funnel`
+  and default-context changes
   affect the user's data or machine-wide settings. Some act immediately with no
   prompt, so explain the effect and let the user decide.
 - **Don't kill Porto's processes by hand.** The daemon owns and tracks its Lima

@@ -89,6 +89,16 @@
           </div>
         </li>
         <li>
+          <h3>AI inference</h3>
+          <div>
+            <p>Run local model servers like any other project. The Inference page sets up <a href="https://github.com/antirez/ds4" rel="noopener">ds4</a> on macOS and Linux: pick a model, let Porto find it on disk or download it, then start it behind an OpenAI-compatible API on loopback. Presets cover llama.cpp, MLX LM and vLLM, and any project can have its own launch command, health check and stop command.</p>
+            <ul class="links">
+              <li><a href="docs/project-management#ai-inference-engines">AI inference engines</a></li>
+              <li><a href="docs/project-management#run-configuration">Run configuration</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
           <h3>Containers</h3>
           <div>
             <p>Porto runs its own containerd backend with BuildKit instead of proxying another Docker engine. Use Docker, Compose and Buildx through the <code>porto</code> context, inspect layers with Dive, generate Syft SBOMs with Grype vulnerability matching, browse runtime files and create local volume backups.</p>
@@ -283,8 +293,8 @@ go build ./cmd/porto</code></pre></div>
 <!-- site:footer -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/4b9dbdb0501c2d515c524108dde04d7c98f30c2c" rel="noopener">Porto v1.11.6 (<code>4b9dbdb</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

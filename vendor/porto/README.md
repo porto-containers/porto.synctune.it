@@ -42,6 +42,9 @@ Porto runs its own containerd backends rather than proxying another Docker engin
 
 Releases target **macOS, Linux, and Windows** on **x86-64 (`amd64`) and ARM64 (`arm64`)**. Choose the desktop package for a graphical session, or the CLI/web archive for a headless machine.
 
+> [!WARNING]
+> **Intel macOS (`darwin/amd64`) is deprecated, unsupported, and will be removed soon.** Apple dropped Intel support in macOS 27, Homebrew no longer supports Intel macOS (so `brew install qemu` builds from source), and GitHub Actions retires its macOS Intel runners in 2027. Intel macOS builds are still published for now, but CI only cross-compiles them (no native Intel macOS jobs) and they receive no fixes. Use an Apple Silicon Mac.
+
 | Platform | Desktop package | Runtime requirements and boundaries |
 | --- | --- | --- |
 | macOS | DMG | Lima is bundled. Install QEMU with `brew install qemu` for snapshot-capable VMs, then restart Porto. |
@@ -133,7 +136,7 @@ porto stop api
 
 Replace `api` with a project name shown by `porto list`. Startup normally runs `git pull --ff-only`; use `porto start --no-pull api` to skip it. Porto then installs the project's dependencies before launching it; Compose projects rebuild their images without cache, and `--no-cache` forces the same for Make projects that wrap Compose. Setup output appears in the process logs; missing tools or failed installs stop startup. See [dependency setup](docs/project-management.md#dependency-setup) for supported package managers and build steps.
 
-Automatic port assignment starts at `41000`; Compose-published ports are also supported. Porto marks an application ready when its HTTP endpoint returns 200. Pin a port with `porto port api 8080`. Running projects are also available at `http://<project>.porto.localhost:37680` without DNS setup.
+Automatic port assignment starts at `41000`; Compose-published ports are also supported. Porto marks an application ready when its HTTP endpoint returns 200. Change the launch command, readiness check or stop command, or pick a preset for AI inference engines such as ds4, llama.cpp, MLX LM and vLLM, with [`porto run-config`](docs/project-management.md#run-configuration). The dashboard's [Inference page](docs/project-management.md#ai-inference-engines) downloads and runs ds4 models. Pin a port with `porto port api 8080`. Running projects are also available at `http://<project>.porto.localhost:37680` without DNS setup.
 
 On macOS, Windows, or a supported systemd Linux host, install trusted portless
 HTTPS once to use `https://<project>.porto.localhost/`:
@@ -146,6 +149,17 @@ This authorizes only platform setup, not the daemon or workloads. Linux needs
 the documented CA/NSS prerequisites. Settings also provides trust, renewal,
 proxy, registry CA and connectivity controls. See [local networking](docs/networking.md)
 for lifecycle, browser limitations, dotted hostnames and direct-IP capabilities.
+
+To reach a project or homelab portal from your other devices, share it on your
+Tailscale tailnet (add `--funnel` only to publish it on the public internet):
+
+```sh
+porto tailscale expose api
+porto tailscale status
+porto tailscale unexpose api
+```
+
+See [Tailscale sharing](docs/tailscale.md) for requirements and port selection.
 
 For an always-available setup, follow the [daily-use guide](docs/daily-use.md) to install Porto in a stable location and start it at login or boot.
 
@@ -203,7 +217,7 @@ Set environment variables in the environment that launches Porto. Keep the same 
 | `PORTO_UI_DIR` | Select compiled dashboard assets when `ui/dist` is not beside the binary or in the working directory. |
 | `PORTO_LOG_LEVEL` | Set application diagnostics to `debug` (default), `info`, `warn`, or `error`. Restart the desktop and daemon after changing it. |
 | `PORTO_LOG_MAX_FILE_MB` | Override the Settings limit for rotating `logs/porto.log`, in MB of 1,000,000 bytes (default `10`). |
-| `PORTO_LOG_MAX_TOTAL_MB` | Override the Settings limit for `porto.log` plus its archives, deleting the oldest archives first (default `50`; must exceed the file limit). |
+| `PORTO_LOG_MAX_TOTAL_MB` | Override the Settings limit for `porto.log` plus its archives, and for each project's stored output, deleting the oldest first (default `50`; must exceed the file limit). |
 
 The default state directory is `~/Library/Application Support/porto` on macOS, `${XDG_CONFIG_HOME:-~/.config}/porto` on Linux, and `%APPDATA%\porto` on Windows. Project state and output live in `porto.db`; application diagnostics live separately in `logs/porto.log`. Completed diagnostic days are compressed, and diagnostic, project and update logs keep seven calendar days by default. See [diagnostic logs](docs/daily-use.md#application-diagnostic-logs).
 

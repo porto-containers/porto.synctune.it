@@ -86,6 +86,7 @@
           <li><a href="extensions">Extensions</a></li>
           <li><a href="windows-integration">Windows integration</a></li>
           <li><a href="integrations">Optional integrations</a></li>
+          <li><a href="tailscale">Tailscale sharing</a></li>
           <li><a href="kill-switch">KillSwitch</a></li>
         </ul>
       </li>
@@ -445,9 +446,8 @@ GitHub's stable images, which can lag the OS vendor's newest release during a
 rollout. Acceptance explicitly rejects the wrong architecture on rolling-image
 rows; a future alias change must not silently replace x64 Linux or ARM macOS
 coverage.</p>
-<p>Linux ARM64 remains <code>ubuntu-26.04-arm</code> and Intel macOS remains
-<code>macos-26-intel</code>: GitHub provides neither <code>ubuntu-latest-arm</code> nor an Intel
-<code>macos-latest</code> alias. These pins preserve architecture coverage, not a blanket
+<p>Linux ARM64 remains <code>ubuntu-26.04-arm</code> because GitHub provides no
+<code>ubuntu-latest-arm</code> alias. Intel macOS has no CI rows (see below). These pins preserve architecture coverage, not a blanket
 host-version requirement. Windows runner labels, guest/container images and
 toolchain pins are unchanged. Linux still builds SSHFS against the host's FUSE3
 libraries, checks the actual FUSE device and requires actual <code>/dev/kvm</code> for the
@@ -571,18 +571,18 @@ Deferring this matrix is an explicit coverage tradeoff, not a fix for those upst
 timing problems. Passing the default gate does <strong>not</strong> establish full
 software-emulated Lima migration, native-resource integration, or engine-restart
 acceptance. Those results require a separate successful run on the selected
-revision and platform. Only the flaky <code>windows-11-arm</code> cells use
+revision and platform. Only the deprecated <code>windows-11-arm</code> cells use
 <code>continue-on-error</code> (see <a href="#ci-details">CI details</a>); their failures are still
 failures, not acceptance.</p>
 <p>Once the manual workflow is available on the repository's default branch, run
 one platform/phase against an explicit branch or tag:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">gh workflow run emulated-runtime.yml --ref &lt;branch-or-tag&gt; \
   -f platform=windows-11-arm -f phase=migration</code></pre></div>
-<p>Use <code>platform=all</code> and <code>phase=all</code> for all 15 cells, or select
+<p>Use <code>platform=all</code> and <code>phase=all</code> for all 12 cells, or select
 <code>platform=ubuntu-26.04-arm</code> for the unaccelerated Linux Lima row. Manual failures remain
 failures, and canceled or unrun cells never count as accepted.
-Select <code>platform=macos-latest</code> for Apple Silicon or <code>platform=macos-26-intel</code>
-for Intel macOS; the input choices and full matrix use the same runner labels.</p>
+Select <code>platform=macos-latest</code> for Apple Silicon; the input choices and full
+matrix use the same runner labels.</p>
 <p>Both runtime workflows share <code>.github/actions/runtime-data/action.yml</code>, retain
 workload-scoped Go and verified-download caches, and use fail-fast within their
 own matrices. No cache contains fixture runtime state. Runtime phases run in
@@ -781,13 +781,26 @@ running siblings instead of spending more time on an already-failed matrix.
 Successful runs still execute every platform, architecture, and validation
 step. Go test invocations stop starting tests after a failure, and Playwright
 stops after its first failed test. Existing cleanup, timeouts, and bounded
-download retries remain in place.</p>
-<p>Hosted <code>windows-11-arm</code> runners are inherently flaky, so every Windows ARM64
-row (platform networking, native filesystem, native installers and emulated
-runtime) uses job-level <code>continue-on-error</code>. A failed Windows ARM64 row neither
-fails the workflow nor cancels fail-fast siblings. It still runs every step and
-is reported as failed, so it never counts as Windows ARM64 qualification
-evidence. All other rows remain blocking.</p>
+download retries remain in place. Runner APT index refreshes go through
+<code>scripts/ci-apt-update.sh</code>, which runs <code>apt-get update --error-on=any</code> with up to
+five attempts, so a mirror hiccup fails or retries at refresh time instead of
+surfacing later as <code>Unable to locate package</code>.</p>
+<p><strong>Windows 11 Arm CI rows are deprecated and will be removed.</strong> Hosted
+<code>windows-11-arm</code> runners are inherently flaky, so every Windows ARM64 row
+(platform networking, native filesystem, native installers and emulated
+runtime) uses job-level <code>continue-on-error</code> and runs
+<code>.github/actions/deprecated-runner</code>, which emits a <code>Windows 11 Arm deprecated</code>
+warning annotation. A failed Windows ARM64 row neither fails the workflow nor
+cancels fail-fast siblings. It still runs every step and is reported as failed,
+so it never counts as Windows ARM64 qualification evidence. These rows will be
+deleted rather than repaired. The <code>windows/arm64</code> cross build stays blocking.</p>
+<p><strong>Intel macOS has no CI rows.</strong> Homebrew no longer supports macOS Intel x86_64
+(no bottles, so <code>brew install qemu</code> builds from source and exceeds the
+installer job's 2-hour limit), Apple dropped Intel in macOS 27, and GitHub
+Actions retires its macOS Intel runners in 2027. The former <code>macos-26-intel</code>
+native filesystem, native installer and emulated runtime rows were removed.
+Only the blocking <code>darwin/amd64</code> cross build and release target remain until
+that target is dropped. All other rows remain blocking.</p>
 <p>Installers are retained for three days as
 <code>desktop-installers-&lt;darwin|windows&gt;-&lt;amd64|arm64&gt;</code> CI artifacts. Artifact
 compression is disabled because DMGs, EXEs, and desktop tarballs are already
@@ -875,11 +888,12 @@ retries only after 60 seconds without received bytes, resumes the verified
 partial download with an HTTP range, and keeps a 15-minute per-object bound.
 The first failed object stops its sibling transfers. The anonymous snapshot
 service answers HTTP 401, 403 or 429 when it sheds load from many parallel CI
-jobs, so those responses retry like 5xx and 416: up to ten attempts with
-jittered exponential backoff capped at 60 seconds, honoring <code>Retry-After</code> up
-to two minutes. Other 4xx responses, such as 404, still fail at once. Snapshot paths change
+jobs, so those responses retry like 5xx and 416: up to 16 attempts (roughly
+seven minutes, enough to ride out short mirror 5xx outages) with jittered
+exponential backoff capped at 60 seconds, honoring <code>Retry-After</code> up to two
+minutes. Other 4xx responses, such as 404, still fail at once. Snapshot paths change
 daily, and the service answers uncached objects far more slowly, so the
-client/data harness waits up to 30 minutes for a cold preparation; the
+client/data harness waits up to 60 minutes for a cold preparation; the
 development-client job allows 75 minutes for it. Job caches contain only
 immutable snapshot inputs, keyed by snapshot day, host/guest architecture and
 fixture target, not incidental bootstrap-source edits. Restore falls back to
@@ -1031,10 +1045,14 @@ archives, ordinary tag/push to a disposable registry, and client-owned cleanup.
 It uses a named Dev Containers workspace volume and disables Ryuk while the
 harness owns cleanup; it does not grant an untrusted guest a host control socket.</p>
 <p>Client dependencies live under <code>scripts/docker-clients</code>, separate from the
-shipped dashboard/desktop. Both package roots use npm overrides for glob 14.0.3
-and minimatch 11.0.3 in their configured installs to fix
-<a href="https://github.com/advisories/GHSA-3g3m-2fjr-6pw4" rel="noopener">glob's cancellation bypass</a>
-and <a href="https://github.com/advisories/GHSA-g3hv-75wg-m249" rel="noopener">minimatch's pattern amplification</a>
+shipped dashboard/desktop. Both package roots use npm overrides for glob 14.0.6
+and minimatch 11.0.10 in their configured installs to fix
+<a href="https://github.com/advisories/GHSA-3g3m-2fjr-6pw4" rel="noopener">glob's cancellation bypass</a>,
+<a href="https://github.com/advisories/GHSA-qxr8-q827-836c" rel="noopener">glob's unbounded <code>ignore</code> brace expansion</a>
+<a href="https://github.com/advisories/GHSA-g3hv-75wg-m249" rel="noopener">minimatch's pattern amplification</a>,
+<a href="https://github.com/advisories/GHSA-cf2h-pxjq-68xw" rel="noopener">minimatch's quadratic wildcard compile</a>,
+<a href="https://github.com/advisories/GHSA-c859-jr93-m5j4" rel="noopener">minimatch's escape() mismatch</a>
+and <a href="https://github.com/advisories/GHSA-hqmv-qgp3-jx75" rel="noopener">minimatch's global pattern cache growth</a>
 without downgrading Testcontainers or the Electron packaging tools.
 The desktop overrides target glob 9+ and minimatch 5+, preserving the
 callback-based glob 7/minimatch 3 peer tree used by Windows Squirrel tooling.
@@ -1184,7 +1202,9 @@ are included in the minimum supported Go <code>1.27.3</code>; use that release o
 security-patched toolchain for local builds and vulnerability scans.</p>
 <h2 id="management-and-packaging-validation">Management and packaging validation<a class="anchor" href="#management-and-packaging-validation" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The desktop lockfile also overrides build-only glob/minimatch dependencies to
-patched glob 14 and minimatch 11 releases. EJS retains its existing renderer API
+patched glob 14 and minimatch 11 releases, and forces tar 8 for
+electron-builder and node-gyp to fix node-tar's symlink containment, PAX header
+and memory exhaustion advisories (patched only in tar 8.0.2+). EJS retains its existing renderer API
 while its build-only Jake dependency uses the maintained FileList 2 chain.
 <code>desktop-dependency-compat.test.cjs</code> exercises the actual archive matcher,
 FileList and EJS contracts; do not use audit's suggested obsolete packager or
@@ -1379,7 +1399,7 @@ It uses synthetic build inputs and does not restart or recreate the VM:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">go run github.com/rhysd/actionlint/cmd/actionlint@latest .github/workflows/*.yml</code></pre></div>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/docs/ci-cd.md" rel="noopener"><code>docs/ci-cd.md</code></a> in Porto v1.11.6 (<code>4b9dbdb</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/docs/ci-cd.md" rel="noopener"><code>docs/ci-cd.md</code></a> in Porto main (<code>12d247c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="kill-switch" rel="prev"><span class="pager-label">Previous</span> KillSwitch</a>
@@ -1389,8 +1409,8 @@ It uses synthetic build inputs and does not restart or recreate the VM:</p>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/4b9dbdb0501c2d515c524108dde04d7c98f30c2c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/4b9dbdb0501c2d515c524108dde04d7c98f30c2c" rel="noopener">Porto v1.11.6 (<code>4b9dbdb</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

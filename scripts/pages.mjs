@@ -18,7 +18,7 @@ export const sections = [
     title: "Projects and runtimes",
     audience: "users",
     pages: [
-      { source: "docs/project-management.md", slug: "project-management", title: "Project management", summary: "Discovery, dependency setup, lifecycle, ports, readiness, state and logs." },
+      { source: "docs/project-management.md", slug: "project-management", title: "Project management", summary: "Discovery, dependency setup, lifecycle, AI inference engines, ports, readiness, state and logs." },
       { source: "docs/branch-management.md", slug: "branch-management", title: "Branch management", summary: "Branch switching, concurrent instances, managed worktrees and cleanup." },
       { source: "docs/runtimes.md", slug: "runtimes", title: "Local runtimes", summary: "Docker endpoint, containers, Compose, Kubernetes resources and Linux VMs." },
       { source: "docs/docker-engine.md", slug: "docker-engine", title: "Porto Docker Engine", summary: "Docker context setup, native containerd architecture and API compatibility." },
@@ -55,6 +55,7 @@ export const sections = [
       { source: "docs/extensions.md", slug: "extensions", title: "Extensions", summary: "Verified installation, grants, isolated actions and views, and authoring." },
       { source: "docs/windows-integration.md", slug: "windows-integration", title: "Windows integration", summary: "Selected WSL tooling, shared paths, native credentials and native Windows containers." },
       { source: "docs/integrations.md", slug: "integrations", title: "Optional integrations", summary: "sql-not-so-lite, Etcqlite, KillSwitch and Sendbox." },
+      { source: "docs/tailscale.md", slug: "tailscale", title: "Tailscale sharing", summary: "Share projects and services on your tailnet with Serve, or publicly with Funnel." },
       { source: "docs/kill-switch.md", slug: "kill-switch", title: "KillSwitch", summary: "Requirements, commands, port ownership and troubleshooting." },
     ],
   },
