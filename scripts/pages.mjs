@@ -18,7 +18,7 @@ export const sections = [
     title: "Projects and runtimes",
     audience: "users",
     pages: [
-      { source: "docs/project-management.md", slug: "project-management", title: "Project management", summary: "Discovery, dependency setup, lifecycle, ports, readiness, state and logs." },
+      { source: "docs/project-management.md", slug: "project-management", title: "Project management", summary: "Discovery, dependency setup, lifecycle, AI inference engines, ports, readiness, state and logs." },
       { source: "docs/branch-management.md", slug: "branch-management", title: "Branch management", summary: "Branch switching, concurrent instances, managed worktrees and cleanup." },
       { source: "docs/runtimes.md", slug: "runtimes", title: "Local runtimes", summary: "Docker endpoint, containers, Compose, Kubernetes resources and Linux VMs." },
       { source: "docs/docker-engine.md", slug: "docker-engine", title: "Porto Docker Engine", summary: "Docker context setup, native containerd architecture and API compatibility." },

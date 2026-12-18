@@ -203,7 +203,7 @@ when needed; each link still opens a separate, focused page.</p>
 <div class="table" role="region" aria-label="Table: Navigate the dashboard" tabindex="0"><table>
 <thead><tr><th scope="col">Section</th><th scope="col">Group</th><th scope="col">Pages</th></tr></thead>
 <tbody>
-<tr><td>Development</td><td>Direct links</td><td>localhost-ing, Applications, Databases (Soon)</td></tr>
+<tr><td>Development</td><td>Direct links</td><td>localhost-ing, Applications, Inference, Databases (Soon)</td></tr>
 <tr><td>Containers</td><td>Direct links</td><td>Containers, Networks</td></tr>
 <tr><td>Containers</td><td>Images &amp; builds</td><td>Images, Builds</td></tr>
 <tr><td>Containers</td><td>Storage &amp; data</td><td>Volumes, Storage tools, Migrate runtime data</td></tr>
@@ -339,8 +339,8 @@ Change <strong>System settings → Keep logs for</strong> to retain between 1 an
 The same window applies to:</p>
 <ul>
 <li>diagnostic archives in <code>logs/</code>, compressed or not;</li>
-<li>project process output stored in <code>porto.db</code> (<code>porto logs</code>), deleted
-per line after the window;</li>
+<li>project process output stored in <code>porto.db</code> (<code>porto logs</code>), including model
+servers from the Inference page, deleted per line after the window;</li>
 <li>desktop update installer logs and helper copies in <code>updates/&lt;version&gt;/</code>
 (<code>*.install.log</code>, <code>apply-update-&lt;pid&gt;.sh</code> or <code>.ps1</code>), plus version folders
 they leave empty.</li>
@@ -351,6 +351,13 @@ versions are cleaned on the next start. Only files with Porto's own names are
 removed; symlinks, unrelated files and downloaded update packages are kept.
 Interrupted ZIP or state writes (<code>*.tmp-&lt;pid&gt;</code>) are removed on daemon start
 and their source logs are compressed again.</p>
+<p>Stored project output is also limited by size: each project keeps at most the
+<strong>Keep all diagnostic logs under (MB)</strong> amount (50 MB by default), and its oldest
+lines are deleted first as new output arrives. The limit is per project, so a
+busy one does not push out another's logs. <code>porto.db</code> reuses the freed space but
+does not shrink on disk. Progress displays that redraw one line are stored once,
+in their final state, and a single line over 1 MiB is cut with a
+<code>[truncated N bytes]</code> marker.</p>
 <p>The default level is <strong>debug</strong>. Set <code>PORTO_LOG_LEVEL</code> to <code>debug</code>, <code>info</code>, <code>warn</code>,
 or <code>error</code> in the environment that launches Porto to change verbosity. Restart
 both the desktop and daemon after changing it; closing the desktop does not
@@ -367,7 +374,7 @@ remain visible on stderr, and a desktop-launched daemon keeps writing after the
 desktop exits.
 This application log is separate from project/container logs; <code>porto logs</code> and
 the dashboard's project-log clearing controls do not modify it, although both
-follow the same retention window.</p>
+follow the same retention window and total size limit.</p>
 <p>For cross-runtime health checks, redacted local support bundles, and narrowly
 scoped repairs, see <a href="diagnostics">Diagnostics and repair</a>.</p>
 <h2 id="start-the-daemon-automatically">Start the daemon automatically<a class="anchor" href="#start-the-daemon-automatically" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -486,7 +493,7 @@ porto stop &lt;project&gt;</code></pre></div>
 <p>Back up that directory while the daemon is stopped. Treat the certificate authority private key as sensitive.</p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/docs/daily-use.md" rel="noopener"><code>docs/daily-use.md</code></a> in Porto v1.12.0 (<code>315c1cd</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/docs/daily-use.md" rel="noopener"><code>docs/daily-use.md</code></a> in Porto vfeat/project-run-config (<code>3d70916</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="installation" rel="prev"><span class="pager-label">Previous</span> Installation</a>
@@ -496,8 +503,8 @@ porto stop &lt;project&gt;</code></pre></div>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/315c1cd20624f96dc4203af4abb2d338f2f63aaf" rel="noopener">Porto v1.12.0 (<code>315c1cd</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/3d70916426443487d3b80aebd74a7f5616e42299" rel="noopener">Porto vfeat/project-run-config (<code>3d70916</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

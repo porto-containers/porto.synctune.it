@@ -222,6 +222,12 @@ worktree that <code>porto list</code> doesn't show).</li>
 <li>A project stays <code>starting</code> through dependency setup until
 <code>http://127.0.0.1:&lt;port&gt;/</code> returns HTTP 200, and becomes <code>crashed</code> if setup or
 the app fails. Check <code>porto logs</code> before reporting success.</li>
+<li>If the detected command is wrong or the app doesn't serve <code>/</code>, use
+<code>porto run-config &lt;project&gt; --command '&lt;command using $PORT&gt;' --ready-path /health</code>.
+Add <code>--ready-body '&lt;json&gt;'</code> to check with POST, or <code>--stop-command '&lt;command&gt;'</code>
+to replace the default termination signals.
+For model servers use <code>--preset ds4|llama.cpp|mlx-lm|vllm --model &lt;model&gt; [--args '&lt;flags&gt;']</code>.
+The dashboard's Inference page also downloads ds4 models. No flags shows the configuration; <code>--reset</code> restores it.</li>
 <li>Ports are auto-assigned from <code>41000</code>; pin one with <code>porto port &lt;project&gt; 8080</code>.
 A running project is also routed at <code>http://&lt;project&gt;.porto.localhost:37680</code>.</li>
 <li><code>stop</code> is graceful. <code>kill</code> is forceful, and for Compose projects it runs
@@ -339,7 +345,7 @@ backups and migration, WSL, native Windows containers, networking and HTTPS.</li
 </ul>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/.github/skills/porto/SKILL.md" rel="noopener"><code>.github/skills/porto/SKILL.md</code></a> in Porto v1.12.0 (<code>315c1cd</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/.github/skills/porto/SKILL.md" rel="noopener"><code>.github/skills/porto/SKILL.md</code></a> in Porto vfeat/project-run-config (<code>3d70916</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="diagnostics" rel="prev"><span class="pager-label">Previous</span> Diagnostics</a>
@@ -349,8 +355,8 @@ backups and migration, WSL, native Windows containers, networking and HTTPS.</li
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/315c1cd20624f96dc4203af4abb2d338f2f63aaf" rel="noopener">Porto v1.12.0 (<code>315c1cd</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/3d70916426443487d3b80aebd74a7f5616e42299" rel="noopener">Porto vfeat/project-run-config (<code>3d70916</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

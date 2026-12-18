@@ -212,7 +212,7 @@ porto list</code></pre></div>
 porto logs api --stream stdout -n 100
 porto stop api</code></pre></div>
 <p>Replace <code>api</code> with a project name shown by <code>porto list</code>. Startup normally runs <code>git pull --ff-only</code>; use <code>porto start --no-pull api</code> to skip it. Porto then installs the project's dependencies before launching it; Compose projects rebuild their images without cache, and <code>--no-cache</code> forces the same for Make projects that wrap Compose. Setup output appears in the process logs; missing tools or failed installs stop startup. See <a href="project-management#dependency-setup">dependency setup</a> for supported package managers and build steps.</p>
-<p>Automatic port assignment starts at <code>41000</code>; Compose-published ports are also supported. Porto marks an application ready when its HTTP endpoint returns 200. Pin a port with <code>porto port api 8080</code>. Running projects are also available at <code>http://&lt;project&gt;.porto.localhost:37680</code> without DNS setup.</p>
+<p>Automatic port assignment starts at <code>41000</code>; Compose-published ports are also supported. Porto marks an application ready when its HTTP endpoint returns 200. Change the launch command, readiness check or stop command, or pick a preset for AI inference engines such as ds4, llama.cpp, MLX LM and vLLM, with <a href="project-management#run-configuration"><code>porto run-config</code></a>. The dashboard's <a href="project-management#ai-inference-engines">Inference page</a> downloads and runs ds4 models. Pin a port with <code>porto port api 8080</code>. Running projects are also available at <code>http://&lt;project&gt;.porto.localhost:37680</code> without DNS setup.</p>
 <p>On macOS, Windows, or a supported systemd Linux host, install trusted portless
 HTTPS once to use <code>https://&lt;project&gt;.porto.localhost/</code>:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto https install</code></pre></div>
@@ -255,7 +255,7 @@ porto runtime status</code></pre></div>
 <tr><td><code>PORTO_UI_DIR</code></td><td>Select compiled dashboard assets when <code>ui/dist</code> is not beside the binary or in the working directory.</td></tr>
 <tr><td><code>PORTO_LOG_LEVEL</code></td><td>Set application diagnostics to <code>debug</code> (default), <code>info</code>, <code>warn</code>, or <code>error</code>. Restart the desktop and daemon after changing it.</td></tr>
 <tr><td><code>PORTO_LOG_MAX_FILE_MB</code></td><td>Override the Settings limit for rotating <code>logs/porto.log</code>, in MB of 1,000,000 bytes (default <code>10</code>).</td></tr>
-<tr><td><code>PORTO_LOG_MAX_TOTAL_MB</code></td><td>Override the Settings limit for <code>porto.log</code> plus its archives, deleting the oldest archives first (default <code>50</code>; must exceed the file limit).</td></tr>
+<tr><td><code>PORTO_LOG_MAX_TOTAL_MB</code></td><td>Override the Settings limit for <code>porto.log</code> plus its archives, and for each project's stored output, deleting the oldest first (default <code>50</code>; must exceed the file limit).</td></tr>
 </tbody>
 </table></div>
 <p>The default state directory is <code>~/Library/Application Support/porto</code> on macOS, <code>${XDG_CONFIG_HOME:-~/.config}/porto</code> on Linux, and <code>%APPDATA%\porto</code> on Windows. Project state and output live in <code>porto.db</code>; application diagnostics live separately in <code>logs/porto.log</code>. Completed diagnostic days are compressed, and diagnostic, project and update logs keep seven calendar days by default. See <a href="daily-use#application-diagnostic-logs">diagnostic logs</a>.</p>
@@ -306,10 +306,10 @@ versions or Git history. See <a href="ci-cd#cutting-a-release">cutting a release
 <p>Report bugs or discuss changes in <a href="https://github.com/porto-containers/porto/issues" rel="noopener">GitHub issues</a>, or submit a focused <a href="https://github.com/porto-containers/porto/pulls" rel="noopener">pull request</a>. Include your OS, Porto version, reproduction steps, and redacted diagnostics when reporting a problem.</p>
 <p>For code changes, build from source as above, then run <code>go test ./...</code> and <code>npm --prefix ui run lint</code>. The <a href="ci-cd#running-the-checks-locally">local validation guide</a> covers formatting, vet, desktop tests, and optional integration checks.</p>
 <h2 id="license">License<a class="anchor" href="#license" aria-hidden="true" tabindex="-1">#</a></h2>
-<p><a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT</a></p>
+<p><a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/LICENSE" rel="noopener">MIT</a></p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/README.md" rel="noopener"><code>README.md</code></a> in Porto v1.12.0 (<code>315c1cd</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/README.md" rel="noopener"><code>README.md</code></a> in Porto vfeat/project-run-config (<code>3d70916</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     
@@ -319,8 +319,8 @@ versions or Git history. See <a href="ci-cd#cutting-a-release">cutting a release
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/315c1cd20624f96dc4203af4abb2d338f2f63aaf/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/315c1cd20624f96dc4203af4abb2d338f2f63aaf" rel="noopener">Porto v1.12.0 (<code>315c1cd</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/3d70916426443487d3b80aebd74a7f5616e42299/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/3d70916426443487d3b80aebd74a7f5616e42299" rel="noopener">Porto vfeat/project-run-config (<code>3d70916</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>
