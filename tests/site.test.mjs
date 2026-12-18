@@ -8,6 +8,7 @@ import { createSiteServer } from "../scripts/serve.mjs";
 import { repositoryTarget } from "../scripts/links.mjs";
 import { assertSafeTarget } from "../scripts/package.mjs";
 import { resolver } from "../scripts/build.mjs";
+import { versionLabel } from "../scripts/layout.mjs";
 import { pages } from "../scripts/pages.mjs";
 import { createSlugger, flowchartToHtml, renderMarkdown } from "../scripts/markdown.mjs";
 
@@ -178,4 +179,9 @@ test("links to published Porto docs stay on the site, other files pin to the syn
   assert.deepEqual(resolve("../internal/store/"), { href: `https://github.com/porto-containers/porto/tree/${"a".repeat(40)}/internal/store`, external: true });
   assert.deepEqual(resolve("https://github.com/porto-containers/porto/blob/main/go.mod"), { href: "https://github.com/porto-containers/porto/blob/main/go.mod", external: true });
   assert.throws(() => resolve("../missing.md"), /not in SOURCE\.json links/);
+});
+
+test("only release versions get a v prefix", () => {
+  assert.equal(versionLabel("1.2.3"), "v1.2.3");
+  assert.equal(versionLabel("main"), "main");
 });

@@ -1,8 +1,8 @@
 {
   "repository": "porto-containers/porto",
-  "ref": "feat/project-run-config",
-  "commit": "3d70916426443487d3b80aebd74a7f5616e42299",
-  "version": "feat/project-run-config",
+  "ref": "main",
+  "commit": "12d247c24af9c8b92bf86bac7171c6b1e7241711",
+  "version": "main",
   "index": "docs/README.md",
   "documents": {
     ".github/skills/porto/SKILL.md": "bf66841b22cb718fc18d29a311b4c325c4fb2db98d2c6c0e43ddd0ddec324c22",
