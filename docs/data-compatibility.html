@@ -128,10 +128,10 @@ migration-recovery contracts behind the <a href="https://github.com/porto-contai
 It complements <a href="data-management">runtime data management</a>, which explains
 the user workflows. Native attachment records, remote environments, extensions
 and platform-specific runtime stores are separate contracts.</p>
-<p>The source definitions are <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/dataops/types.go" rel="noopener">data-operation types</a>,
-<a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/datafiles/types.go" rel="noopener">filesystem types</a>,
-<a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/daemon/data_operations.go" rel="noopener">HTTP handlers</a> and
-<a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/store/data_operations.go" rel="noopener">SQLite persistence</a>.
+<p>The source definitions are <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/dataops/types.go" rel="noopener">data-operation types</a>,
+<a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/datafiles/types.go" rel="noopener">filesystem types</a>,
+<a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/daemon/data_operations.go" rel="noopener">HTTP handlers</a> and
+<a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/store/data_operations.go" rel="noopener">SQLite persistence</a>.
 These describe existing behavior, not a proposed schema or an assigned future
 release version.</p>
 <h2 id="compatibility-boundaries">Compatibility boundaries<a class="anchor" href="#compatibility-boundaries" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -179,7 +179,7 @@ deleting and recreating the named volume invalidates its old identity.</p>
 <h3 id="archive-format-1">Archive format 1<a class="anchor" href="#archive-format-1" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>An archive is a tar stream of <code>data/</code> members followed by exactly one regular
 <code>porto-manifest.json</code> member. No tar member may follow that manifest.
-The <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/datafiles/archive.go" rel="noopener">archive reader/writer</a> defines:</p>
+The <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/datafiles/archive.go" rel="noopener">archive reader/writer</a> defines:</p>
 <div class="table" role="region" aria-label="Table: Archive format 1" tabindex="0"><table>
 <thead><tr><th scope="col">Manifest field</th><th scope="col">JSON type</th><th scope="col">Contract</th></tr></thead>
 <tbody>
@@ -235,7 +235,7 @@ declared rate-limit protocol.</p>
 <tr><td><code>GET /api/data/operations/{id}/archive</code></td><td>Positive integer ID</td><td><code>200</code>, <code>application/x-tar</code>, after manifest and whole-file checksum revalidation. A failed/interrupted job can still have a verified recovery archive.</td></tr>
 </tbody>
 </table></div>
-<p><code>Request</code> fields follow the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/dataops/types.go" rel="noopener">source type</a>:</p>
+<p><code>Request</code> fields follow the <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/dataops/types.go" rel="noopener">source type</a>:</p>
 <div class="table" role="region" aria-label="Table: Operations and archive transport" tabindex="0"><table>
 <thead><tr><th scope="col">Field</th><th scope="col">JSON type</th><th scope="col">Meaning and validation</th></tr></thead>
 <tbody>
@@ -449,12 +449,12 @@ forward fix over letting the old executable rewrite newer state.</p>
 <div class="table" role="region" aria-label="Table: Regression evidence and remaining limits" tabindex="0"><table>
 <thead><tr><th scope="col">Boundary</th><th scope="col">Executable coverage</th></tr></thead>
 <tbody>
-<tr><td>Fingerprint serialization and archive-1 readers</td><td><code>TestResourceFingerprintCompatibility</code>, <code>TestVersionOneManifestCompatibility</code> in <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/datafiles" rel="noopener">datafiles tests</a>. Legacy omitted ownership remains readable; unsupported versions/fields/ownership are rejected.</td></tr>
-<tr><td>Additive initialization and partial-schema rollback</td><td><code>TestDataOperationMigrationIsAdditiveAndIdempotent</code>, <code>TestDataOperationMigrationRollsBackPartialSchemaOnFailure</code> in <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/store/data_operations_test.go" rel="noopener">store tests</a>.</td></tr>
+<tr><td>Fingerprint serialization and archive-1 readers</td><td><code>TestResourceFingerprintCompatibility</code>, <code>TestVersionOneManifestCompatibility</code> in <a href="https://github.com/porto-containers/porto/tree/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/datafiles" rel="noopener">datafiles tests</a>. Legacy omitted ownership remains readable; unsupported versions/fields/ownership are rejected.</td></tr>
+<tr><td>Additive initialization and partial-schema rollback</td><td><code>TestDataOperationMigrationIsAdditiveAndIdempotent</code>, <code>TestDataOperationMigrationRollsBackPartialSchemaOnFailure</code> in <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/store/data_operations_test.go" rel="noopener">store tests</a>.</td></tr>
 <tr><td>Legacy operation JSON and corrupt-record recovery</td><td><code>TestDataOperationReadsLegacyJSONWithoutRewritingIt</code>, <code>TestDataRecoveryRejectsCorruptJSONWithoutChangingHistory</code> in the same store suite.</td></tr>
-<tr><td>HTTP response shape and strict request decoding</td><td><code>TestDataOperationHistoryHTTPContract</code>, <code>TestDataOperationRejectsIncompatibleJSON</code> in <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/daemon/data_operations_test.go" rel="noopener">daemon tests</a>.</td></tr>
-<tr><td>Missed deadlines, verified recovery points and exact temporary ownership</td><td>Existing restart/checkpoint tests in the store suite and <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/store/migration_helpers_test.go" rel="noopener">source-helper reservation tests</a>.</td></tr>
-<tr><td>Retention and failed restore safety</td><td>Existing <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/daemon/data_operations_test.go" rel="noopener">daemon retention tests</a> and <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/internal/datafiles/archive_test.go" rel="noopener">archive restore tests</a>.</td></tr>
+<tr><td>HTTP response shape and strict request decoding</td><td><code>TestDataOperationHistoryHTTPContract</code>, <code>TestDataOperationRejectsIncompatibleJSON</code> in <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/daemon/data_operations_test.go" rel="noopener">daemon tests</a>.</td></tr>
+<tr><td>Missed deadlines, verified recovery points and exact temporary ownership</td><td>Existing restart/checkpoint tests in the store suite and <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/store/migration_helpers_test.go" rel="noopener">source-helper reservation tests</a>.</td></tr>
+<tr><td>Retention and failed restore safety</td><td>Existing <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/daemon/data_operations_test.go" rel="noopener">daemon retention tests</a> and <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/internal/datafiles/archive_test.go" rel="noopener">archive restore tests</a>.</td></tr>
 </tbody>
 </table></div>
 <p>These are current-reader and synthetic recovery checks, not execution evidence
@@ -465,7 +465,7 @@ milestones, new feature versions, or complete the roadmap-wide compatibility
 policy for other subsystems.</p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/docs/data-compatibility.md" rel="noopener"><code>docs/data-compatibility.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/docs/data-compatibility.md" rel="noopener"><code>docs/data-compatibility.md</code></a> in Porto v1.14.0 (<code>9a6ccc3</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="data-management" rel="prev"><span class="pager-label">Previous</span> Runtime data management</a>
@@ -475,8 +475,8 @@ policy for other subsystems.</p>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/9a6ccc3cbea0c105570bcf83734fb6babd387fb6" rel="noopener">Porto v1.14.0 (<code>9a6ccc3</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

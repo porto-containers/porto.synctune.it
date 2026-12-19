@@ -291,7 +291,7 @@ owned vault records and packages, not explicitly accessed host files, containers
 or workload data.</p>
 <h2 id="build-the-reference-integration">Build the reference integration<a class="anchor" href="#build-the-reference-integration" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The separately packaged example lives in
-<a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c/examples/extensions/resource-summary" rel="noopener"><code>examples/extensions/resource-summary</code></a>.
+<a href="https://github.com/porto-containers/porto/tree/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/examples/extensions/resource-summary" rel="noopener"><code>examples/extensions/resource-summary</code></a>.
 It uses the same public manifest, WASI and broker contract as external authors.
 From the repository root, with the source-build prerequisites installed:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">go build -o porto ./cmd/porto
@@ -304,7 +304,7 @@ GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 \
   --out /private/path/resource-summary.porto-extension</code></pre></div>
 <p>The pack command prints the canonical SHA-256. Review the source and artifact,
 then install the separate package, approve
-<a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/examples/extensions/resource-summary/grants.json" rel="noopener"><code>grants.json</code></a>, and invoke:</p>
+<a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/examples/extensions/resource-summary/grants.json" rel="noopener"><code>grants.json</code></a>, and invoke:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">./porto extension install --developer --sha256 VERIFIED_DIGEST \
   /private/path/resource-summary.porto-extension
 ./porto extension enable --approve dev.porto.resource-summary \
@@ -401,7 +401,7 @@ oversized data 413 and unavailable platform capabilities 501. No error is
 converted into an empty successful result.</p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/docs/extensions.md" rel="noopener"><code>docs/extensions.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/docs/extensions.md" rel="noopener"><code>docs/extensions.md</code></a> in Porto v1.14.0 (<code>9a6ccc3</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="remote-environments" rel="prev"><span class="pager-label">Previous</span> Remote environments</a>
@@ -411,8 +411,8 @@ converted into an empty successful result.</p>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/9a6ccc3cbea0c105570bcf83734fb6babd387fb6" rel="noopener">Porto v1.14.0 (<code>9a6ccc3</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

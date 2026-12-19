@@ -1055,6 +1055,8 @@ and minimatch 11.0.10 in their configured installs to fix
 <a href="https://github.com/advisories/GHSA-c859-jr93-m5j4" rel="noopener">minimatch's escape() mismatch</a>
 and <a href="https://github.com/advisories/GHSA-hqmv-qgp3-jx75" rel="noopener">minimatch's global pattern cache growth</a>
 without downgrading Testcontainers or the Electron packaging tools.
+The desktop root also overrides semver to 7.8.6+ (5.7.3+ for semver 5) to fix
+<a href="https://github.com/advisories/GHSA-rfgr-cjwv-66j6" rel="noopener">semver's range parsing ReDoS</a>.
 The desktop overrides target glob 9+ and minimatch 5+, preserving the
 callback-based glob 7/minimatch 3 peer tree used by Windows Squirrel tooling.
 The existing desktop <code>.npmrc</code> omits optional and peer dependencies, and Porto's
@@ -1400,7 +1402,7 @@ It uses synthetic build inputs and does not restart or recreate the VM:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">go run github.com/rhysd/actionlint/cmd/actionlint@latest .github/workflows/*.yml</code></pre></div>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/docs/ci-cd.md" rel="noopener"><code>docs/ci-cd.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/docs/ci-cd.md" rel="noopener"><code>docs/ci-cd.md</code></a> in Porto v1.14.0 (<code>9a6ccc3</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="kill-switch" rel="prev"><span class="pager-label">Previous</span> KillSwitch</a>
@@ -1410,8 +1412,8 @@ It uses synthetic build inputs and does not restart or recreate the VM:</p>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/9a6ccc3cbea0c105570bcf83734fb6babd387fb6/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/9a6ccc3cbea0c105570bcf83734fb6babd387fb6" rel="noopener">Porto v1.14.0 (<code>9a6ccc3</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>
