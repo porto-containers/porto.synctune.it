@@ -72,8 +72,9 @@
         </ul>
       </li>
       <li class="nav-group">
-        <p class="nav-label" id="nav-data">Data and images</p>
+        <p class="nav-label" id="nav-data">Databases, data and images</p>
         <ul aria-labelledby="nav-data">
+          <li><a href="databases">Databases</a></li>
           <li><a href="data-management">Runtime data management</a></li>
           <li><a href="data-compatibility">Data compatibility</a></li>
           <li><a href="image-inspection">Image analysis</a></li>
@@ -129,10 +130,25 @@ execution; they do not replace or automatically activate the built-in
 integrations below. Local image analysis remains its own
 <a href="image-inspection">Syft/Grype workflow</a>, not a duplicate scanner extension.</p>
 <h2 id="sql-not-so-lite">sql-not-so-lite<a class="anchor" href="#sql-not-so-lite" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Enable <a href="https://github.com/mbianchidev/sql-not-so-lite" rel="noopener">sql-not-so-lite</a> from the dashboard's <strong>Optional integration</strong> panel. Porto checks managed project roots for files with SQLite extensions and validates the SQLite file header before doing external work.</p>
-<p>If no orchestrated project contains a valid SQLite database, Porto does not install or run anything. When an eligible project exists, Porto uses an existing <code>sqnsl</code> binary from <code>PATH</code>, or installs the pinned integration revision with Go, then runs:</p>
-<div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">sqnsl scan &lt;project-path&gt;...</code></pre></div>
-<p>Daemon activation and rescans run in the background and expose their current state in the dashboard. Offline <code>porto scan</code> commands run the integration synchronously. Output and failures are recorded in eligible project logs under the <code>sqnsl</code> stream.</p>
+<p>Enable <a href="https://github.com/mbianchidev/sql-not-so-lite" rel="noopener">sql-not-so-lite</a> in <strong>Settings</strong> to create SQLite databases and find the ones in your projects. They appear on the <a href="databases#sqlite">Databases</a> page. Porto checks managed project roots for files with SQLite extensions and validates the SQLite file header before doing external work, so nothing is installed or started until a project has a database or you create one.</p>
+<h3 id="existing-installations">Existing installations<a class="anchor" href="#existing-installations" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Porto prefers a copy you already have, in this order:</p>
+<ol>
+<li>the <strong>Existing daemon URL</strong> from Settings. If it is unreachable Porto reports that and starts nothing else;</li>
+<li>a daemon already answering on <code>http://127.0.0.1:9147</code>;</li>
+<li>the <strong>sqnsl binary</strong> path from Settings, then <code>sqnsl</code> 0.1.0 or later from <code>PATH</code>, Homebrew, <code>/usr/local/bin</code> or <code>/usr/bin</code>;</li>
+<li>the pinned 0.1.1 release for macOS or Linux, downloaded and checked against its SHA-256 digest.</li>
+</ol>
+<p>Porto never stops, updates or replaces a daemon or binary it did not install.
+If an existing daemon requires authentication, point <strong>Daemon token file</strong> at a
+file containing an admin token. Porto stores that path, not the token. Plain HTTP
+is accepted only for this computer; a remote daemon needs HTTPS.</p>
+<p>In the last two cases Porto runs its own private daemon. It listens on a random
+loopback port with a private token, keeps its files under
+<code>PORTO_HOME/sql-not-so-lite</code>, and stops with Porto or when the integration is
+disabled. Its catalog is separate from <code>~/.sql-not-so-lite</code>, so switching between
+an existing daemon and Porto's own does not move databases between them.</p>
+<p>Scans run in the background and show their state in the dashboard. Offline <code>porto scan</code> commands run the integration synchronously. Output and failures are recorded in eligible project logs under the <code>sqnsl</code> stream.</p>
 <p>Removed project roots and database candidates that disappear during discovery
 are skipped and logged, so a deleted worktree or build directory does not block
 other projects. Missing paths do not trigger installation or an error state
@@ -286,7 +302,7 @@ disabled/unavailable integration <code>503</code> and unsupported native platfor
 Native verification or storage failures are explicit, not successful empty results.</p>
 <h2 id="killswitch">KillSwitch<a class="anchor" href="#killswitch" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>On macOS, enable <a href="https://github.com/mbianchidev/kill-switch" rel="noopener">KillSwitch</a> to share the active ports owned by processes managed by the current Porto daemon. KillSwitch keeps those source-owned ports separate from its own configured ports.</p>
-<p>Installation is always explicit. Use <strong>Install KillSwitch</strong> in the dashboard or run:</p>
+<p>Porto uses an existing KillSwitch when it finds one and never overwrites a copy it did not install. Otherwise installation is explicit: use <strong>Install KillSwitch</strong> in the dashboard or run:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto kill-switch install</code></pre></div>
 <p>Porto can then sync active ports automatically and delegate cleanup to KillSwitch. Cleanup follows KillSwitch's auto-kill, age, runtime, indicator, and exclusion settings.</p>
 <p>See the <a href="kill-switch">KillSwitch integration guide</a> for requirements, commands, port ownership, and troubleshooting.</p>
@@ -300,7 +316,7 @@ porto sendbox stop &lt;project&gt;</code></pre></div>
 <p>Sendbox sessions are independent from normal Porto processes. They do not receive Porto's automatic port assignment and are not routed through Porto's local hostnames. Avoid running both modes simultaneously when they would bind the same host port.</p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/docs/integrations.md" rel="noopener"><code>docs/integrations.md</code></a> in Porto main (<code>12d247c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/docs/integrations.md" rel="noopener"><code>docs/integrations.md</code></a> in Porto feat/databases (<code>ef7221c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="windows-integration" rel="prev"><span class="pager-label">Previous</span> Windows integration</a>
@@ -310,8 +326,8 @@ porto sendbox stop &lt;project&gt;</code></pre></div>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/ef7221ccf553f033be370403eb2b5431957521bf" rel="noopener">Porto feat/databases (<code>ef7221c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

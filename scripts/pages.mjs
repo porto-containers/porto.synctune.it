@@ -38,9 +38,10 @@ export const sections = [
   },
   {
     id: "data",
-    title: "Data and images",
+    title: "Databases, data and images",
     audience: "users",
     pages: [
+      { source: "docs/databases.md", slug: "databases", title: "Databases", summary: "PostgreSQL through CloudNativePG, SQLite through sql-not-so-lite, connections and limits." },
       { source: "docs/data-management.md", slug: "data-management", title: "Runtime data management", summary: "Inspection, protected cleanup, local backups, migration and native files." },
       { source: "docs/data-compatibility.md", slug: "data-compatibility", title: "Data compatibility", summary: "Data and backup APIs, archive format, persisted schemas and upgrade recovery." },
       { source: "docs/image-inspection.md", slug: "image-inspection", title: "Image analysis", summary: "Dive layers, Syft SBOMs and Grype vulnerability matching." },

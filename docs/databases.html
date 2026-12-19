@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Databases | Porto docs</title>
+  <meta name="description" content="PostgreSQL through CloudNativePG, SQLite through sql-not-so-lite, connections and limits.">
+  <meta name="theme-color" content="#141516">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://porto.synctune.it/docs/databases">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Porto">
+  <meta property="og:title" content="Databases | Porto docs">
+  <meta property="og:description" content="PostgreSQL through CloudNativePG, SQLite through sql-not-so-lite, connections and limits.">
+  <meta property="og:url" content="https://porto.synctune.it/docs/databases">
+  <meta property="og:image" content="https://porto.synctune.it/assets/social.png">
+  <meta property="og:image:alt" content="The Porto dashboard with its resource rail and a managed k3s cluster.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../docs/" aria-current="page">Docs</a>
+      <a href="../#install">Install</a>
+      <a href="../docs/#contribute">Contribute</a>
+      <a href="https://github.com/porto-containers/porto" rel="noopener">GitHub<span class="visually-hidden"> repository</span> <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+  </div>
+</header>
+<div class="docs-shell">
+<nav class="docs-nav" aria-label="Documentation">
+  <details class="collapsible" open>
+    <summary>Browse the docs</summary>
+    <ul class="nav-groups">
+      <li class="nav-group"><ul><li><a href="./">All documentation</a></li></ul></li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-start">Get started</p>
+        <ul aria-labelledby="nav-start">
+          <li><a href="overview">Overview and quickstart</a></li>
+          <li><a href="installation">Installation</a></li>
+          <li><a href="daily-use">Daily use</a></li>
+          <li><a href="diagnostics">Diagnostics</a></li>
+          <li><a href="agent-skill">Porto agent skill</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-projects">Projects and runtimes</p>
+        <ul aria-labelledby="nav-projects">
+          <li><a href="project-management">Project management</a></li>
+          <li><a href="branch-management">Branch management</a></li>
+          <li><a href="runtimes">Local runtimes</a></li>
+          <li><a href="docker-engine">Porto Docker Engine</a></li>
+          <li><a href="resource-management">Resource management</a></li>
+          <li><a href="networking">Local networking</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-kubernetes">Kubernetes</p>
+        <ul aria-labelledby="nav-kubernetes">
+          <li><a href="kubernetes-upgrades">Cluster upgrades</a></li>
+          <li><a href="kubernetes-autoscaling">Autoscaling</a></li>
+          <li><a href="kubernetes-gitops">GitOps delivery</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-data">Databases, data and images</p>
+        <ul aria-labelledby="nav-data">
+          <li><a href="databases" aria-current="page">Databases</a></li>
+          <li><a href="data-management">Runtime data management</a></li>
+          <li><a href="data-compatibility">Data compatibility</a></li>
+          <li><a href="image-inspection">Image analysis</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-integrations">Environments and integrations</p>
+        <ul aria-labelledby="nav-integrations">
+          <li><a href="remote-environments">Remote environments</a></li>
+          <li><a href="extensions">Extensions</a></li>
+          <li><a href="windows-integration">Windows integration</a></li>
+          <li><a href="integrations">Optional integrations</a></li>
+          <li><a href="tailscale">Tailscale sharing</a></li>
+          <li><a href="kill-switch">KillSwitch</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <p class="nav-label" id="nav-develop">Develop and release</p>
+        <ul aria-labelledby="nav-develop">
+          <li><a href="ci-cd">CI and releases</a></li>
+          <li><a href="installed-acceptance">Installed-package acceptance</a></li>
+          <li><a href="dashboard">Dashboard source</a></li>
+          <li><a href="desktop-app">Desktop app source</a></li>
+          <li><a href="product">Product overview</a></li>
+          <li><a href="design">Design system</a></li>
+          <li><a href="agents">Agent instructions</a></li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+<main id="content" tabindex="-1">
+  <p class="crumbs"><a href="./">Docs</a> <span aria-hidden="true">/</span> <a href="./#data">Databases, data and images</a></p>
+  <article class="prose" aria-label="Databases">
+<h1 id="databases">Databases</h1>
+<nav class="toc" aria-label="On this page">
+  <details class="collapsible" open>
+    <summary>On this page <span class="count">3 sections</span></summary>
+    <ol>
+      <li><a href="#postgresql">PostgreSQL</a></li>
+      <li><a href="#sqlite">SQLite</a></li>
+      <li><a href="#local-api">Local API</a></li>
+    </ol>
+  </details>
+</nav>
+<p>Open <strong>Databases</strong> in the dashboard, or use <code>porto database</code>, to run PostgreSQL in
+a Porto-managed Kubernetes cluster and to browse or create SQLite databases.
+Both engines are optional and work on the local machine only; they are not
+exposed through remote environments.</p>
+<h2 id="postgresql">PostgreSQL<a class="anchor" href="#postgresql" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>PostgreSQL runs through the <a href="https://cloudnative-pg.io" rel="noopener">CloudNativePG</a> operator.
+Enable Kubernetes and create or start a <a href="runtimes">cluster</a> first, then:</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto database postgres install-operator --context &lt;name&gt;
+porto database postgres list --context &lt;name&gt;
+porto database postgres create orders --context &lt;name&gt; --instances 1 --storage 5 --version 18
+porto database postgres connection orders --context &lt;name&gt; --reveal
+porto database postgres stop orders --context &lt;name&gt;
+porto database postgres start orders --context &lt;name&gt;
+porto database postgres delete orders --context &lt;name&gt; --confirm</code></pre></div>
+<p><code>create</code> also accepts <code>--namespace</code> (default <code>default</code>, created when missing),
+<code>--storage-class</code>, <code>--database</code> (default <code>app</code>) and <code>--owner</code>. Without
+<code>--version</code> the operator picks the PostgreSQL release.</p>
+<h3 id="the-operator">The operator<a class="anchor" href="#the-operator" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Installation is explicit. Porto downloads the CloudNativePG 1.31.0 manifest,
+checks it against a pinned SHA-256 digest, applies it and waits for the operator.
+Progress and failures appear on the page and in <strong>Activity</strong>; a failed
+installation can be retried.</p>
+<p>If CloudNativePG is already in the cluster, Porto uses it as it is. It never
+updates, relabels or removes an operator it did not install, and never downgrades
+its own.</p>
+<h3 id="connections">Connections<a class="anchor" href="#connections" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Each cluster has a read-write Service (<code>&lt;name&gt;-rw</code>) and a read-only one
+(<code>&lt;name&gt;-ro</code>). The password stays in the cluster's Secret and is returned only
+after <strong>Show password</strong>, <strong>Copy URL</strong> or <code>--reveal</code>. <strong>Forward to localhost</strong> opens
+a normal Porto <a href="runtimes">port forward</a>, which you stop from <strong>Port forwarding</strong>.</p>
+<h3 id="stop-delete-and-backups">Stop, delete and backups<a class="anchor" href="#stop-delete-and-backups" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Stopping uses CloudNativePG hibernation: pods go away, volumes stay. Deleting is
+permanent and removes the volumes with the data.</p>
+<p><strong>Porto does not configure backups or point-in-time recovery.</strong> Extra instances
+protect against a pod failure, not against deletion or the loss of a local
+cluster. Configure <a href="https://cloudnative-pg.io/docs/" rel="noopener">CloudNativePG backups</a> before
+storing data you cannot recreate.</p>
+<p>Clusters created by other tools are listed read-only. Porto shows their state and
+connection details but does not stop, start or delete them.</p>
+<h2 id="sqlite">SQLite<a class="anchor" href="#sqlite" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>SQLite support comes from <a href="https://github.com/mbianchidev/sql-not-so-lite" rel="noopener">sql-not-so-lite</a>.
+Enable it in <strong>Settings</strong>, then:</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto database sqlite list
+porto database sqlite create notes
+porto database sqlite schema managed:notes
+porto database sqlite delete notes --confirm</code></pre></div>
+<p>The list combines databases created through sql-not-so-lite with SQLite files
+found in your projects. <code>schema</code> takes the <code>id</code> printed by <code>list</code>. Project files
+are read-only here: Porto never deletes them.</p>
+<p>See <a href="integrations#sql-not-so-lite">sql-not-so-lite</a> for how Porto finds an
+existing daemon or binary, and what it runs when there is none.</p>
+<h2 id="local-api">Local API<a class="anchor" href="#local-api" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table" role="region" aria-label="Table: Local API" tabindex="0"><table>
+<thead><tr><th scope="col">Method and path</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>GET /api/databases/postgres?context=</code></td><td>Operator state and clusters</td></tr>
+<tr><td><code>POST /api/databases/postgres/operator</code></td><td><code>{context}</code>; starts the installation and returns an operation</td></tr>
+<tr><td><code>POST /api/databases/postgres/clusters</code></td><td><code>{context, namespace, name, instances, storageGiB, storageClass, database, owner, version}</code></td></tr>
+<tr><td><code>GET /api/databases/postgres/clusters/{namespace}/{name}/connection?context=</code></td><td>Connection details; add <code>reveal=true</code> for the password</td></tr>
+<tr><td><code>POST /api/databases/postgres/clusters/{namespace}/{name}/stop</code> or <code>/start</code></td><td>Hibernate or resume, with <code>?context=</code></td></tr>
+<tr><td><code>DELETE /api/databases/postgres/clusters/{namespace}/{name}?context=&amp;confirm=&lt;name&gt;</code></td><td>Delete the cluster and its volumes</td></tr>
+<tr><td><code>GET</code> or <code>POST /api/databases/sqlite</code></td><td>List databases, or create one from <code>{name}</code></td></tr>
+<tr><td><code>GET /api/databases/sqlite/schema?id=</code></td><td>Tables, columns and row counts</td></tr>
+<tr><td><code>DELETE /api/databases/sqlite/{name}?confirm=&lt;name&gt;</code></td><td>Delete a database created through sql-not-so-lite</td></tr>
+</tbody>
+</table></div>
+  </article>
+  <aside class="doc-source" aria-label="Source">
+    <p>From <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/docs/databases.md" rel="noopener"><code>docs/databases.md</code></a> in Porto feat/databases (<code>ef7221c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+  </aside>
+  <nav class="pager" aria-label="Previous and next pages">
+    <a class="pager-prev" href="kubernetes-gitops" rel="prev"><span class="pager-label">Previous</span> GitOps delivery</a>
+    <a class="pager-next" href="data-management" rel="next"><span class="pager-label">Next</span> Runtime data management</a>
+  </nav>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/ef7221ccf553f033be370403eb2b5431957521bf" rel="noopener">Porto feat/databases (<code>ef7221c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
