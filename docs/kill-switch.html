@@ -72,8 +72,9 @@
         </ul>
       </li>
       <li class="nav-group">
-        <p class="nav-label" id="nav-data">Data and images</p>
+        <p class="nav-label" id="nav-data">Databases, data and images</p>
         <ul aria-labelledby="nav-data">
+          <li><a href="databases">Databases</a></li>
           <li><a href="data-management">Runtime data management</a></li>
           <li><a href="data-compatibility">Data compatibility</a></li>
           <li><a href="image-inspection">Image analysis</a></li>
@@ -111,10 +112,11 @@
 <h1 id="killswitch-integration">KillSwitch integration</h1>
 <nav class="toc" aria-label="On this page">
   <details class="collapsible" open>
-    <summary>On this page <span class="count">5 sections</span></summary>
+    <summary>On this page <span class="count">6 sections</span></summary>
     <ol>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#enable-and-install">Enable and install</a></li>
+      <li><a href="#use-an-existing-killswitch">Use an existing KillSwitch</a></li>
       <li><a href="#port-ownership">Port ownership</a></li>
       <li><a href="#commands">Commands</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -131,35 +133,53 @@
 <h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li>macOS 13 or later;</li>
-<li>a KillSwitch release that installs <code>killswitchctl</code>;</li>
+<li>KillSwitch, installed by you or by Porto;</li>
 <li>network access only when installing or updating KillSwitch.</li>
 </ul>
 <p>Linux and Windows builds keep the setting disabled and report the integration as unsupported.</p>
 <h2 id="enable-and-install">Enable and install<a class="anchor" href="#enable-and-install" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Open Porto's dashboard, enable <strong>KillSwitch</strong>, and save the setting. Enabling does not install software automatically. If <code>killswitchctl</code> is missing, use <strong>Install KillSwitch</strong> or:</p>
+<p>Open Porto's dashboard, enable <strong>KillSwitch</strong>, and save the setting. Enabling does not install software automatically. If no KillSwitch is found, use <strong>Install KillSwitch</strong> or:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto kill-switch install</code></pre></div>
 <p>Porto downloads the official installer from KillSwitch's <code>main</code> branch over HTTPS into a private temporary file, runs it in release mode, removes the file, and verifies the installed CLI before reporting success. The KillSwitch installer verifies the latest release checksum and installs the app under <code>~/bin</code>.</p>
+<h2 id="use-an-existing-killswitch">Use an existing KillSwitch<a class="anchor" href="#use-an-existing-killswitch" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Porto looks for <code>killswitchctl</code> on the daemon's <code>PATH</code>, in <code>~/bin</code>, Homebrew and
+<code>/usr/local/bin</code>, then for <code>KillSwitch.app</code> in <code>/Applications</code> and
+<code>~/Applications</code>. If yours is somewhere else, set <strong>Existing KillSwitch</strong> in
+Settings to the absolute path of <code>killswitchctl</code> or <code>KillSwitch.app</code>. A configured
+path is the only one used: if it is wrong, Porto reports it instead of falling
+back to another copy.</p>
+<p>For an app or standalone binary, Porto creates a private link named
+<code>killswitchctl</code> in its state folder, because KillSwitch opens its window when
+started under another name. The original is not changed.</p>
+<p>A copy Porto did not install shows as <strong>existing installation</strong> and is never
+updated or overwritten. If that copy is <code>~/bin/killswitchctl</code>, where the official
+installer writes, you can hand its updates to Porto with <strong>Let Porto manage
+updates</strong> or:</p>
+<div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto kill-switch install --adopt</code></pre></div>
+<p>This replaces it with the latest release. Update any other copy the way you
+installed it. Versions installed by a Porto release that predates this check also
+show as existing until adopted.</p>
 <h2 id="port-ownership">Port ownership<a class="anchor" href="#port-ownership" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Porto registers only the actual ports of processes held by the running daemon. Stopped projects, stale database entries, preferred ports that were not assigned, and Porto's own daemon/router ports are excluded.</p>
 <p>KillSwitch stores Porto's ports under the source name <code>porto</code>, separately from the user's KillSwitch watch list. Repeated updates are coalesced so a newer process start or exit cannot be lost behind an in-progress sync.</p>
 <p>Disabling the integration clears the <code>porto</code> source without modifying user-managed ports. Porto retries that clear the next time the daemon starts if KillSwitch was unavailable during disable.</p>
 <h2 id="commands">Commands<a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto kill-switch status
-porto kill-switch install
+porto kill-switch install [--adopt]
 porto kill-switch sync
 porto kill-switch cleanup</code></pre></div>
 <p>When the Porto daemon is running, these commands use its integration API. <code>sync</code> requires the daemon because only the daemon can identify processes it currently owns. <code>status</code>, <code>install</code>, and <code>cleanup</code> can run directly when the daemon is stopped.</p>
 <p><code>cleanup</code> uses KillSwitch's saved Dev cleanup policy. Porto does not override the auto-kill toggle, age threshold, runtime list, dev-server indicators, or protected exclusions. The command reports the number of candidates and terminated processes.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li><strong>missing</strong>: Install or update KillSwitch so <code>~/bin/killswitchctl</code> exists.</li>
+<li><strong>missing</strong>: Install KillSwitch, or set <strong>Existing KillSwitch</strong> in Settings if you already have it.</li>
 <li><strong>unsupported</strong>: Run the integration on macOS 13 or later.</li>
 <li><strong>error</strong>: Read the status message, then retry <strong>Sync active ports</strong>. CLI stderr is kept separate from JSON output so native framework warnings do not corrupt the response.</li>
 <li><strong>busy</strong>: Wait for the current install, sync, or cleanup operation to finish.</li>
 </ul>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/docs/kill-switch.md" rel="noopener"><code>docs/kill-switch.md</code></a> in Porto main (<code>12d247c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/docs/kill-switch.md" rel="noopener"><code>docs/kill-switch.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="tailscale" rel="prev"><span class="pager-label">Previous</span> Tailscale sharing</a>
@@ -169,8 +189,8 @@ porto kill-switch cleanup</code></pre></div>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

@@ -72,8 +72,9 @@
         </ul>
       </li>
       <li class="nav-group">
-        <p class="nav-label" id="nav-data">Data and images</p>
+        <p class="nav-label" id="nav-data">Databases, data and images</p>
         <ul aria-labelledby="nav-data">
+          <li><a href="databases">Databases</a></li>
           <li><a href="data-management">Runtime data management</a></li>
           <li><a href="data-compatibility">Data compatibility</a></li>
           <li><a href="image-inspection">Image analysis</a></li>
@@ -227,7 +228,7 @@ the app fails. Check <code>porto logs</code> before reporting success.</li>
 Add <code>--ready-body '&lt;json&gt;'</code> to check with POST, or <code>--stop-command '&lt;command&gt;'</code>
 to replace the default termination signals.
 For model servers use <code>--preset ds4|llama.cpp|mlx-lm|vllm --model &lt;model&gt; [--args '&lt;flags&gt;']</code>.
-The dashboard's Inference page also downloads ds4 models. No flags shows the configuration; <code>--reset</code> restores it.</li>
+The dashboard's Inference page also downloads ds4 models, and the menu bar starts, stops and changes the last one that ran. No flags shows the configuration; <code>--reset</code> restores it.</li>
 <li>Ports are auto-assigned from <code>41000</code>; pin one with <code>porto port &lt;project&gt; 8080</code>.
 A running project is also routed at <code>http://&lt;project&gt;.porto.localhost:37680</code>.</li>
 <li><code>stop</code> is graceful. <code>kill</code> is forceful, and for Compose projects it runs
@@ -298,6 +299,28 @@ immediately, without a prompt.</p>
 their stable channel. <code>porto kubernetes cluster upgrade &lt;name&gt; --version &lt;release&gt; --confirm</code>
 upgrades one minor version at a time and interrupts the cluster, so ask first.
 See <a href="kubernetes-upgrades#newer-kubernetes-releases">newer Kubernetes releases</a>.</p>
+<h3 id="databases">Databases<a class="anchor" href="#databases" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto database postgres install-operator --context &lt;ctx&gt;   # CloudNativePG, once per cluster
+porto database postgres create orders --context &lt;ctx&gt; --storage 5
+porto database postgres list --context &lt;ctx&gt;               # wait for &quot;state&quot;: &quot;ready&quot;
+porto database postgres connection orders --context &lt;ctx&gt;
+porto database postgres stop|start orders --context &lt;ctx&gt;
+porto database postgres delete orders --context &lt;ctx&gt; --confirm   # keeps the volumes
+porto database postgres restore orders --context &lt;ctx&gt;
+porto database sqlite list
+porto database sqlite create notes
+porto database sqlite schema managed:notes                 # id from the list</code></pre></div>
+<ul>
+<li>An operator that already exists is used as is. Clusters Porto didn't create
+are read-only.</li>
+<li><code>delete --erase-data</code> and <code>erase</code> destroy data permanently. Ask first.</li>
+<li><code>connection --reveal</code> prints the password. Use it only when needed and keep it
+out of reports and logs.</li>
+<li>Porto sets up no PostgreSQL backups. <code>delete ... --confirm</code> removes the data
+permanently for both engines, so ask first.</li>
+<li>SQLite needs the sql-not-so-lite integration enabled in Settings. See
+<a href="databases">databases</a>.</li>
+</ul>
 <h2 id="7-linux-vms">7. Linux VMs<a class="anchor" href="#7-linux-vms" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto runtime enable vms
 porto vm images
@@ -329,7 +352,7 @@ both size limits are in Settings.</p>
 <ul>
 <li><strong>Ask before anything destructive or global.</strong> Deleting clusters, VMs or
 volumes, <code>kill</code> on Compose projects, storage prunes, anything taking
-<code>--confirm</code>, <code>docker activate</code>, <code>https install</code>, <code>tailscale expose --funnel</code>
+<code>--confirm</code>, <code>kill-switch install --adopt</code>, <code>docker activate</code>, <code>https install</code>, <code>tailscale expose --funnel</code>
 and default-context changes
 affect the user's data or machine-wide settings. Some act immediately with no
 prompt, so explain the effect and let the user decide.</li>
@@ -345,7 +368,7 @@ backups and migration, WSL, native Windows containers, networking and HTTPS.</li
 </ul>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/.github/skills/porto/SKILL.md" rel="noopener"><code>.github/skills/porto/SKILL.md</code></a> in Porto main (<code>12d247c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/.github/skills/porto/SKILL.md" rel="noopener"><code>.github/skills/porto/SKILL.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="diagnostics" rel="prev"><span class="pager-label">Previous</span> Diagnostics</a>
@@ -355,8 +378,8 @@ backups and migration, WSL, native Windows containers, networking and HTTPS.</li
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

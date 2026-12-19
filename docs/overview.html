@@ -72,8 +72,9 @@
         </ul>
       </li>
       <li class="nav-group">
-        <p class="nav-label" id="nav-data">Data and images</p>
+        <p class="nav-label" id="nav-data">Databases, data and images</p>
         <ul aria-labelledby="nav-data">
+          <li><a href="databases">Databases</a></li>
           <li><a href="data-management">Runtime data management</a></li>
           <li><a href="data-compatibility">Data compatibility</a></li>
           <li><a href="image-inspection">Image analysis</a></li>
@@ -144,6 +145,7 @@
 <li><strong>Deliver local applications.</strong> Create or edit multi-service Compose stacks with dependencies, shared storage/networks and replica-aware readiness. Upload definitions, use versioned templates or explicit Git refs, preview changes, and record controlled updates/rollback. Polling and signed webhooks are opt-in. See <a href="project-management#application-delivery">application delivery</a>.</li>
 <li><strong>Use Docker tooling and inspect runtime data.</strong> Manage containers, images, builds, networks, and volumes with Docker, Compose, and Buildx. Inspect layers with Dive and generate local Syft SBOMs with Grype vulnerability matching, browse runtime files and stats, create local volume backups, and preview protected cleanup.</li>
 <li><strong>Manage local Kubernetes.</strong> Create k3s, k0s, or kind clusters, or opt into <a href="runtimes#native-apple-cluster-apple-silicon-only">Apple Cluster on Apple silicon</a>, with scoped kubeconfigs and k9s terminals. Preview/apply manifests, operate workloads, manage native Helm releases and generic/RBAC resources with the selected identity, or use <a href="kubernetes-gitops">Flux/Argo CD GitOps delivery</a>. Perform provider-supported <a href="kubernetes-upgrades">cluster upgrades</a>, provision bounded k3s/k0s workers with Karpenter, and scale replicas with KEDA. See <a href="runtimes#manifest-workload-and-permission-administration">administration</a> and <a href="kubernetes-autoscaling">autoscaling</a>.</li>
+<li><strong>Run local databases.</strong> Create PostgreSQL clusters with CloudNativePG in a managed Kubernetes cluster, and browse or create SQLite databases through sql-not-so-lite. Existing operators, daemons and binaries are used as they are. See <a href="databases">databases</a>.</li>
 <li><strong>Opt into an Etcqlite datastore.</strong> Manage private native members and verified recovery images on macOS/Linux, then explicitly select their external-etcd endpoint for a new k3s cluster. No project scanning, automatic installation or existing-cluster migration. See <a href="integrations#etcqlite">Etcqlite integration</a>.</li>
 <li><strong>Create Linux VMs.</strong> Use Lima-backed Ubuntu, CentOS Stream, openSUSE, NixOS, Arch, or Alpine machines, with snapshots where the provider supports them. Kali images are available only for compatible architectures. See <a href="runtimes">local runtimes</a>.</li>
 <li><strong>Control laptop runtime resources.</strong> Set owned-engine budgets and opt eligible HTTP applications into Resource Saver. Choose native, Rosetta-preferred or QEMU-compatible architecture policies. See <a href="resource-management">resource management</a> for safety boundaries and platform requirements.</li>
@@ -212,7 +214,7 @@ porto list</code></pre></div>
 porto logs api --stream stdout -n 100
 porto stop api</code></pre></div>
 <p>Replace <code>api</code> with a project name shown by <code>porto list</code>. Startup normally runs <code>git pull --ff-only</code>; use <code>porto start --no-pull api</code> to skip it. Porto then installs the project's dependencies before launching it; Compose projects rebuild their images without cache, and <code>--no-cache</code> forces the same for Make projects that wrap Compose. Setup output appears in the process logs; missing tools or failed installs stop startup. See <a href="project-management#dependency-setup">dependency setup</a> for supported package managers and build steps.</p>
-<p>Automatic port assignment starts at <code>41000</code>; Compose-published ports are also supported. Porto marks an application ready when its HTTP endpoint returns 200. Change the launch command, readiness check or stop command, or pick a preset for AI inference engines such as ds4, llama.cpp, MLX LM and vLLM, with <a href="project-management#run-configuration"><code>porto run-config</code></a>. The dashboard's <a href="project-management#ai-inference-engines">Inference page</a> downloads and runs ds4 models. Pin a port with <code>porto port api 8080</code>. Running projects are also available at <code>http://&lt;project&gt;.porto.localhost:37680</code> without DNS setup.</p>
+<p>Automatic port assignment starts at <code>41000</code>; Compose-published ports are also supported. Porto marks an application ready when its HTTP endpoint returns 200. Change the launch command, readiness check or stop command, or pick a preset for AI inference engines such as ds4, llama.cpp, MLX LM and vLLM, with <a href="project-management#run-configuration"><code>porto run-config</code></a>. The dashboard's <a href="project-management#ai-inference-engines">Inference page</a> downloads and runs ds4 models, and the menu bar starts, stops and swaps them. Pin a port with <code>porto port api 8080</code>. Running projects are also available at <code>http://&lt;project&gt;.porto.localhost:37680</code> without DNS setup.</p>
 <p>On macOS, Windows, or a supported systemd Linux host, install trusted portless
 HTTPS once to use <code>https://&lt;project&gt;.porto.localhost/</code>:</p>
 <div class="code" data-lang="sh"><pre tabindex="0"><code class="language-sh">porto https install</code></pre></div>
@@ -294,6 +296,7 @@ versions or Git history. See <a href="ci-cd#cutting-a-release">cutting a release
 <tr><td><a href="project-management">Project management</a> and <a href="branch-management">branches</a></td><td>Discovery, setup, CLI commands, ports, readiness, logs, and worktrees</td></tr>
 <tr><td><a href="runtimes">Local runtimes</a> and <a href="docker-engine">Docker Engine</a></td><td>Containers, Compose, Kubernetes, VMs, and Docker API compatibility</td></tr>
 <tr><td><a href="kubernetes-upgrades">Kubernetes upgrades</a> and <a href="kubernetes-autoscaling">autoscaling</a></td><td>Upgrade/recovery boundaries, Karpenter workers, and KEDA</td></tr>
+<tr><td><a href="databases">Databases</a></td><td>PostgreSQL through CloudNativePG and SQLite through sql-not-so-lite</td></tr>
 <tr><td><a href="data-management">Runtime data management</a> and <a href="image-inspection">image analysis</a></td><td>Files, storage, backups, migration, native mounts, Dive, SBOMs and Grype</td></tr>
 <tr><td><a href="networking">Networking</a> and <a href="integrations">integrations</a></td><td>Local HTTP/HTTPS, DNS, sql-not-so-lite, KillSwitch, and Sendbox</td></tr>
 <tr><td><a href="remote-environments">Remote environments</a> and <a href="extensions">extensions</a></td><td>Enrollment, Edge fleets, trust, target-scoped operations, grants and authoring</td></tr>
@@ -306,10 +309,10 @@ versions or Git history. See <a href="ci-cd#cutting-a-release">cutting a release
 <p>Report bugs or discuss changes in <a href="https://github.com/porto-containers/porto/issues" rel="noopener">GitHub issues</a>, or submit a focused <a href="https://github.com/porto-containers/porto/pulls" rel="noopener">pull request</a>. Include your OS, Porto version, reproduction steps, and redacted diagnostics when reporting a problem.</p>
 <p>For code changes, build from source as above, then run <code>go test ./...</code> and <code>npm --prefix ui run lint</code>. The <a href="ci-cd#running-the-checks-locally">local validation guide</a> covers formatting, vet, desktop tests, and optional integration checks.</p>
 <h2 id="license">License<a class="anchor" href="#license" aria-hidden="true" tabindex="-1">#</a></h2>
-<p><a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT</a></p>
+<p><a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT</a></p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/README.md" rel="noopener"><code>README.md</code></a> in Porto main (<code>12d247c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/README.md" rel="noopener"><code>README.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     
@@ -319,8 +322,8 @@ versions or Git history. See <a href="ci-cd#cutting-a-release">cutting a release
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

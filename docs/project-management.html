@@ -72,8 +72,9 @@
         </ul>
       </li>
       <li class="nav-group">
-        <p class="nav-label" id="nav-data">Data and images</p>
+        <p class="nav-label" id="nav-data">Databases, data and images</p>
         <ul aria-labelledby="nav-data">
+          <li><a href="databases">Databases</a></li>
           <li><a href="data-management">Runtime data management</a></li>
           <li><a href="data-compatibility">Data compatibility</a></li>
           <li><a href="image-inspection">Image analysis</a></li>
@@ -137,7 +138,9 @@ porto port &lt;project&gt; &lt;port&gt;
 porto run-config &lt;project&gt; [--command &lt;command&gt;] [--ready-path &lt;path&gt;] [--ready-body &lt;json&gt;] [--stop-command &lt;command&gt;] | --reset
 porto run-config &lt;project&gt; --preset &lt;id&gt; --model &lt;model&gt; [--args &lt;arguments&gt;] [--ready-path &lt;path&gt;]
 porto run-config --list-presets
-porto kill-switch status|install|sync|cleanup
+porto kill-switch status|install [--adopt]|sync|cleanup
+porto database postgres list|install-operator|create|connection|stop|start|delete|restore|erase
+porto database sqlite list|create|delete|schema
 porto sendbox start|stop &lt;project&gt;
 porto tailscale status|expose|unexpose &lt;project|port&gt;
 porto docker status|containers|images|builds|networks|volumes
@@ -282,6 +285,27 @@ partial files. Starting from this page does not run <code>git pull</code>, becau
 ds4 version has to be rebuilt first. Server output goes to the project's
 logs with the same age and size limits as every other app. The page is local only and is not available
 for remote environments.</p>
+<h4 id="from-the-menu-bar">From the menu bar<a class="anchor" href="#from-the-menu-bar" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Once Porto knows a ds4 engine, the menu bar or system tray menu has a local
+inference section below the Docker engine:</p>
+<ul>
+<li><strong>Start local inference</strong> runs the model you ran last, with the saved port,
+context size and arguments. If nothing ran yet, it uses the model selected on
+the Inference page. <strong>Stop local inference</strong> finishes running requests first,
+like the Stop button on the page.</li>
+<li><strong>Model</strong> lists the models in the models folder. Choosing one stops the engine,
+saves the new model and starts it. Image input and SSD streaming are set for
+that model, as on the Inference page. When the engine is stopped, choosing a
+model starts it.</li>
+</ul>
+<p>To let agents and chats finish first, turn on <strong>Settings &gt; Change local models
+from the menu bar &gt; Wait for the engine to go idle</strong>. Porto then waits until no
+request has been open for a few seconds. The menu shows the pending model and
+offers <strong>Cancel model change</strong>; <strong>Stop local inference</strong> also cancels it. After 30
+minutes of constant work Porto gives up and keeps the current model.</p>
+<p>With several engines, the menu controls the active one, or the one that ran last.
+A ds4 server started outside Porto is not shown and is never stopped.</p>
+<h4 id="other-engines">Other engines<a class="anchor" href="#other-engines" aria-hidden="true" tabindex="-1">#</a></h4>
 <p>For other engines, or from the command line, use a preset. Presets build the
 command and readiness path for a local model server. The
 engine must already be installed or built; Porto does not download engines or
@@ -525,7 +549,7 @@ exercised without an engine or network with
 <code>PORTO_TEST_COMPOSE=1 go test ./internal/compose</code>.</p>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/docs/project-management.md" rel="noopener"><code>docs/project-management.md</code></a> in Porto main (<code>12d247c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/docs/project-management.md" rel="noopener"><code>docs/project-management.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="agent-skill" rel="prev"><span class="pager-label">Previous</span> Porto agent skill</a>
@@ -535,8 +559,8 @@ exercised without an engine or network with
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/12d247c24af9c8b92bf86bac7171c6b1e7241711/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/12d247c24af9c8b92bf86bac7171c6b1e7241711" rel="noopener">Porto main (<code>12d247c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>
