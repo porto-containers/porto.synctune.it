@@ -133,7 +133,8 @@ porto database postgres create orders --context &lt;name&gt; --instances 1 --sto
 porto database postgres connection orders --context &lt;name&gt; --reveal
 porto database postgres stop orders --context &lt;name&gt;
 porto database postgres start orders --context &lt;name&gt;
-porto database postgres delete orders --context &lt;name&gt; --confirm</code></pre></div>
+porto database postgres delete orders --context &lt;name&gt; --confirm
+porto database postgres restore orders --context &lt;name&gt;</code></pre></div>
 <p><code>create</code> also accepts <code>--namespace</code> (default <code>default</code>, created when missing),
 <code>--storage-class</code>, <code>--database</code> (default <code>app</code>) and <code>--owner</code>. Without
 <code>--version</code> the operator picks the PostgreSQL release.</p>
@@ -151,11 +152,24 @@ its own.</p>
 after <strong>Show password</strong>, <strong>Copy URL</strong> or <code>--reveal</code>. <strong>Forward to localhost</strong> opens
 a normal Porto <a href="runtimes">port forward</a>, which you stop from <strong>Port forwarding</strong>.</p>
 <h3 id="stop-delete-and-backups">Stop, delete and backups<a class="anchor" href="#stop-delete-and-backups" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>Stopping uses CloudNativePG hibernation: pods go away, volumes stay. Deleting is
-permanent and removes the volumes with the data.</p>
-<p><strong>Porto does not configure backups or point-in-time recovery.</strong> Extra instances
-protect against a pod failure, not against deletion or the loss of a local
-cluster. Configure <a href="https://cloudnative-pg.io/docs/" rel="noopener">CloudNativePG backups</a> before
+<p>Stopping uses CloudNativePG hibernation: pods go away, volumes stay.</p>
+<p><strong>Deleting keeps the data by default.</strong> The cluster goes away and its volumes
+appear under <strong>Kept data</strong>, using disk space until you act on them:</p>
+<ul>
+<li><strong>Restore</strong> recreates the cluster in the same namespace with the same name,
+settings and PostgreSQL image. The password is new, so update your apps.</li>
+<li><strong>Erase data</strong> permanently removes the volumes. In the CLI:
+<code>porto database postgres erase &lt;name&gt; --context &lt;name&gt; --confirm</code>.</li>
+</ul>
+<p>To remove a cluster and its data in one step, use <strong>Delete with data</strong> or add
+<code>--erase-data</code> to <code>delete</code>. A cluster that never finished starting has no data to
+keep and can only be deleted this way.</p>
+<p>Kept data belongs to its name: a new cluster cannot reuse that name until you
+restore or erase it, and another name cannot claim it. Deleting the namespace or
+the whole Kubernetes cluster still removes the volumes.</p>
+<p><strong>Porto does not configure backups or point-in-time recovery.</strong> Kept volumes are
+not a backup, and extra instances protect only against a pod failure, not against
+the loss of a local cluster. Configure <a href="https://cloudnative-pg.io/docs/" rel="noopener">CloudNativePG backups</a> before
 storing data you cannot recreate.</p>
 <p>Clusters created by other tools are listed read-only. Porto shows their state and
 connection details but does not stop, start or delete them.</p>
@@ -175,12 +189,14 @@ existing daemon or binary, and what it runs when there is none.</p>
 <div class="table" role="region" aria-label="Table: Local API" tabindex="0"><table>
 <thead><tr><th scope="col">Method and path</th><th scope="col">Purpose</th></tr></thead>
 <tbody>
-<tr><td><code>GET /api/databases/postgres?context=</code></td><td>Operator state and clusters</td></tr>
+<tr><td><code>GET /api/databases/postgres?context=</code></td><td>Operator state, clusters and kept data</td></tr>
 <tr><td><code>POST /api/databases/postgres/operator</code></td><td><code>{context}</code>; starts the installation and returns an operation</td></tr>
 <tr><td><code>POST /api/databases/postgres/clusters</code></td><td><code>{context, namespace, name, instances, storageGiB, storageClass, database, owner, version}</code></td></tr>
 <tr><td><code>GET /api/databases/postgres/clusters/{namespace}/{name}/connection?context=</code></td><td>Connection details; add <code>reveal=true</code> for the password</td></tr>
 <tr><td><code>POST /api/databases/postgres/clusters/{namespace}/{name}/stop</code> or <code>/start</code></td><td>Hibernate or resume, with <code>?context=</code></td></tr>
-<tr><td><code>DELETE /api/databases/postgres/clusters/{namespace}/{name}?context=&amp;confirm=&lt;name&gt;</code></td><td>Delete the cluster and its volumes</td></tr>
+<tr><td><code>DELETE /api/databases/postgres/clusters/{namespace}/{name}?context=&amp;confirm=&lt;name&gt;</code></td><td>Delete the cluster and keep its volumes; add <code>eraseData=true</code> to remove them</td></tr>
+<tr><td><code>POST /api/databases/postgres/retained/{namespace}/{name}/restore?context=</code></td><td>Recreate a deleted cluster on its kept volumes</td></tr>
+<tr><td><code>DELETE /api/databases/postgres/retained/{namespace}/{name}?context=&amp;confirm=&lt;name&gt;</code></td><td>Erase kept volumes</td></tr>
 <tr><td><code>GET</code> or <code>POST /api/databases/sqlite</code></td><td>List databases, or create one from <code>{name}</code></td></tr>
 <tr><td><code>GET /api/databases/sqlite/schema?id=</code></td><td>Tables, columns and row counts</td></tr>
 <tr><td><code>DELETE /api/databases/sqlite/{name}?confirm=&lt;name&gt;</code></td><td>Delete a database created through sql-not-so-lite</td></tr>
@@ -188,7 +204,7 @@ existing daemon or binary, and what it runs when there is none.</p>
 </table></div>
   </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/docs/databases.md" rel="noopener"><code>docs/databases.md</code></a> in Porto feat/databases (<code>ef7221c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
+    <p>From <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/docs/databases.md" rel="noopener"><code>docs/databases.md</code></a> in Porto feat/databases (<code>e9e662c</code>). <a href="https://github.com/porto-containers/porto/issues" rel="noopener">Report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     <a class="pager-prev" href="kubernetes-gitops" rel="prev"><span class="pager-label">Previous</span> GitOps delivery</a>
@@ -198,8 +214,8 @@ existing daemon or binary, and what it runs when there is none.</p>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/ef7221ccf553f033be370403eb2b5431957521bf" rel="noopener">Porto feat/databases (<code>ef7221c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="../assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>

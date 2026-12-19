@@ -91,7 +91,7 @@
         <li>
           <h3>AI inference</h3>
           <div>
-            <p>Run local model servers like any other project. The Inference page sets up <a href="https://github.com/antirez/ds4" rel="noopener">ds4</a> on macOS and Linux: pick a model, let Porto find it on disk or download it, then start it behind an OpenAI-compatible API on loopback. Presets cover llama.cpp, MLX LM and vLLM, and any project can have its own launch command, health check and stop command.</p>
+            <p>Run local model servers like any other project. The Inference page sets up <a href="https://github.com/antirez/ds4" rel="noopener">ds4</a> on macOS and Linux: pick a model, let Porto find it on disk or download it, then start it behind an OpenAI-compatible API on loopback. Start, stop and change models from the menu bar. Presets cover llama.cpp, MLX LM and vLLM, and any project can have its own launch command, health check and stop command.</p>
             <ul class="links">
               <li><a href="docs/project-management#ai-inference-engines">AI inference engines</a></li>
               <li><a href="docs/project-management#run-configuration">Run configuration</a></li>
@@ -124,7 +124,7 @@
         <li>
           <h3>Databases</h3>
           <div>
-            <p>Create PostgreSQL clusters through <a href="https://cloudnative-pg.io" rel="noopener">CloudNativePG</a> in a Porto-managed Kubernetes cluster, forward them to localhost, and stop, start or delete them. With <a href="https://github.com/mbianchidev/sql-not-so-lite" rel="noopener">sql-not-so-lite</a>, create SQLite databases and browse the schemas of SQLite files in your projects. Porto uses installations you already have as they are.</p>
+            <p>Create PostgreSQL clusters through <a href="https://cloudnative-pg.io" rel="noopener">CloudNativePG</a> in a Porto-managed Kubernetes cluster, forward them to localhost, and stop, start or delete them. Deleting a cluster keeps its data until you restore or erase it. With <a href="https://github.com/mbianchidev/sql-not-so-lite" rel="noopener">sql-not-so-lite</a>, create SQLite databases and browse the schemas of SQLite files in your projects. Porto uses installations you already have as they are.</p>
             <ul class="links">
               <li><a href="docs/databases#postgresql">PostgreSQL</a></li>
               <li><a href="docs/databases#sqlite">SQLite</a></li>
@@ -270,7 +270,7 @@ docker ps --all</code></pre></div>
         <li><strong>Local-first, not production management.</strong> The dashboard and API stay on loopback. Never expose the unauthenticated control interfaces through a network proxy.</li>
         <li><strong>Bounded Docker compatibility.</strong> Docker API versions 1.41 through 1.47 are supported. Swarm and generic engine plugins are not.</li>
         <li><strong>Opinionated discovery and readiness.</strong> Detection follows file and entry-point conventions, and readiness expects HTTP 200 on the selected port.</li>
-        <li><strong>Backups are not database-aware.</strong> Local volume copies are crash-consistent, not application-consistent database backups. Porto does not configure PostgreSQL backups, and deleting a PostgreSQL cluster deletes its data.</li>
+        <li><strong>Backups are not database-aware.</strong> Local volume copies are crash-consistent, not application-consistent database backups. Porto does not configure PostgreSQL backups. Data kept after deleting a PostgreSQL cluster stays on the same Kubernetes cluster, so it is not a backup.</li>
         <li><strong>Explicit analysis coverage.</strong> Partial, stale or failed image analysis never means zero vulnerabilities.</li>
       </ul>
     </div>
@@ -303,8 +303,8 @@ go build ./cmd/porto</code></pre></div>
 <!-- site:footer -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand"><img class="mark" src="assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/ef7221ccf553f033be370403eb2b5431957521bf/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/ef7221ccf553f033be370403eb2b5431957521bf" rel="noopener">Porto feat/databases (<code>ef7221c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
+    <p class="footer-brand"><img class="mark" src="assets/favicon.svg" alt="" width="32" height="32"><span>Porto is open source under the <a href="https://github.com/porto-containers/porto/blob/e9e662cfeedec2e30ee36a717c94e22a364d923c/LICENSE" rel="noopener">MIT license</a>.</span></p>
+    <p>Documentation from <a href="https://github.com/porto-containers/porto/tree/e9e662cfeedec2e30ee36a717c94e22a364d923c" rel="noopener">Porto feat/databases (<code>e9e662c</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
     <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>
