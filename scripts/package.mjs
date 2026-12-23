@@ -7,7 +7,7 @@ import { isAbsolute, join, parse, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-export const publicFiles = ["index.html", "404.html", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll", "assets"];
+export const publicFiles = ["index.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll", "assets"];
 
 const inside = (parent, child) => {
   const path = relative(parent, child);

@@ -33,7 +33,7 @@ export function footer(prefix, source) {
   <div class="footer-inner">
     <p class="footer-brand">${logo(prefix)}<span>Porto is open source under the <a href="https://github.com/${site.repository}/blob/${source.commit}/LICENSE" rel="noopener">MIT license</a>.</span></p>
     <p>Documentation from <a href="https://github.com/${site.repository}/tree/${source.commit}" rel="noopener">Porto ${escapeHtml(versionLabel(source.version))}</a>.</p>
-    <p>No cookies or analytics. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
+    <p><a href="${prefix}privacy">Privacy and cookies</a>. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>`;
 }
