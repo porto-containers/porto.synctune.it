@@ -29,12 +29,11 @@ export function header(prefix, current) {
 }
 
 export function footer(prefix, source) {
-  const commit = source.commit.slice(0, 7);
   return `<footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-brand">${logo(prefix)}<span>Porto is open source under the <a href="https://github.com/${site.repository}/blob/${source.commit}/LICENSE" rel="noopener">MIT license</a>.</span></p>
-    <p>Documentation from <a href="https://github.com/${site.repository}/tree/${source.commit}" rel="noopener">Porto ${escapeHtml(versionLabel(source.version))} (<code>${commit}</code>)</a>. Not production-ready: use Porto for local development and experimentation.</p>
-    <p>This site loads no analytics, cookies, fonts or third-party resources. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
+    <p>Documentation from <a href="https://github.com/${site.repository}/tree/${source.commit}" rel="noopener">Porto ${escapeHtml(versionLabel(source.version))}</a>.</p>
+    <p>No cookies or analytics. A <a href="https://open.synctune.it/" rel="noopener">Synctune Open</a> project. <a href="https://github.com/porto-containers/porto.synctune.it" rel="noopener">Website source</a>.</p>
   </div>
 </footer>`;
 }
@@ -146,7 +145,7 @@ ${sidebar(page.slug)}
   <article class="prose" aria-label="${escapeHtml(title)}">
 ${body}  </article>
   <aside class="doc-source" aria-label="Source">
-    <p>From <a href="${sourceUrl}" rel="noopener"><code>${escapeHtml(page.source)}</code></a> in Porto ${escapeHtml(versionLabel(source.version))} (<code>${commit.slice(0, 7)}</code>). <a href="https://github.com/${site.repository}/issues" rel="noopener">Report a problem</a>.</p>
+    <p>For Porto ${escapeHtml(versionLabel(source.version))}. <a href="${sourceUrl}" rel="noopener">View source</a> or <a href="https://github.com/${site.repository}/issues" rel="noopener">report a problem</a>.</p>
   </aside>
   <nav class="pager" aria-label="Previous and next pages">
     ${pager}
@@ -187,7 +186,7 @@ ${sidebar("index")}
   <article class="prose docs-home" aria-label="Porto documentation">
     <p class="eyebrow">Porto ${escapeHtml(versionLabel(source.version))}</p>
     <h1>Porto documentation</h1>
-    <p class="lede">How to install, run and troubleshoot Porto, and how to work on it. These pages are published from the <a href="https://github.com/${site.repository}/tree/${source.commit}" rel="noopener">Porto repository</a> ${isRelease(source.version) ? `at release ${escapeHtml(versionLabel(source.version))}` : `from its ${escapeHtml(source.version)} branch and may describe features that are not released yet`}.</p>
+    <p class="lede">How to install, run and troubleshoot Porto, and how to work on it.</p>
     <h2 id="use">Use Porto</h2>
     <p>New to Porto? Start with the <a href="overview#quickstart">quickstart</a>, then <a href="installation">installation</a> for platform details.</p>
     ${users}
