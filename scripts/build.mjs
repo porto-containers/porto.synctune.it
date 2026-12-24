@@ -56,7 +56,7 @@ export function resolver(page, source) {
 }
 
 // Hand-written pages mark shared regions with <!-- site:NAME attrs --> ... <!-- /site:NAME -->.
-export const handWritten = ["index.html", "404.html"];
+export const handWritten = ["index.html", "privacy.html", "404.html"];
 
 function injectChrome(html, source) {
   return html.replace(/<!-- site:(head|header|footer)((?: [a-z]+(?:="[^"]*")?)*) -->[\s\S]*?<!-- \/site:\1 -->/g, (match, region, rawAttributes) => {
@@ -91,7 +91,7 @@ export async function renderSite() {
   }
   files.set("docs/index.html", docsIndex({ source }));
   for (const path of handWritten) files.set(path, injectChrome(await readFile(join(root, path), "utf8"), source));
-  const urls = ["", "docs/", ...pages.map((page) => `docs/${page.slug}`)];
+  const urls = ["", "privacy", "docs/", ...pages.map((page) => `docs/${page.slug}`)];
   files.set(
     "sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${site.origin}/${url}</loc></url>`).join("\n")}\n</urlset>\n`,
