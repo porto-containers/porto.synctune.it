@@ -54,7 +54,8 @@ track it with `gh api repos/porto-containers/porto.synctune.it/pages` and the
 ## Workflow
 
 `.github/workflows/pages.yml` runs on pull requests, pushes to `main`, a weekly
-schedule and manual dispatch:
+schedule and manual dispatch. Pull requests and pushes that change only Markdown
+skip it, because the published pages are the committed HTML:
 
 - **Check and package** runs the unit tests, confirms the generated pages match
   the vendored docs (`build.mjs --check`), copies the public files and checks
